@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { searchItems } from "@/data/catalog";
 import "./globals.css";
 
 const inter = localFont({
@@ -20,7 +23,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru" className={inter.variable}>
-      <body>{children}</body>
+      <body id="top">
+        <div className="announcement" />
+        <Header items={searchItems} />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

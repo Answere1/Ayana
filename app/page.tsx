@@ -1,23 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icons";
 import { products } from "@/data/products";
-
 
 const popularProducts = products.slice(0, 3);
 
 export default function HomePage() {
   return (
-    <main id="top">
-      <Header />
-
+    <main>
       <section className="hero" aria-labelledby="hero-title">
         <Image
           alt="A portrait adorned with a brilliant diamond necklace"
           className="hero-image"
-          src="/assets/model1.jpg"  
+          src="/assets/model1.jpg"
           fill
           priority
           sizes="80vw"
@@ -27,8 +22,7 @@ export default function HomePage() {
           <p className="eyebrow">ИСКУССТВО СВЕТА</p>
           <h1 id="hero-title">
             Наследие
-            <br />
-            в каждом <em>аспекте.</em>
+            <br />в каждом <em>аспекте.</em>
           </h1>
           <a className="light-link" href="/catalog">
             ОТКРЫТЬ КОЛЛЕКЦИЮ <Icon name="arrow" />
@@ -57,7 +51,6 @@ export default function HomePage() {
         </a>
       </section>
 
-
       <section className="popular-products" id="pieces" aria-labelledby="popular-title">
         <span id="intro" className="popular-anchor" aria-hidden="true" />
         <span id="collections" className="popular-anchor" aria-hidden="true" />
@@ -73,7 +66,8 @@ export default function HomePage() {
           {popularProducts.map((product) => (
             <article
               className={`popular-card popular-card--${product.imageClass}`}
-              key={product.id}>
+              key={product.id}
+            >
               <a href={product.href} className="popular-product-link">
                 <div className="popular-image">
                   <Image
@@ -106,9 +100,12 @@ export default function HomePage() {
             возможностей.
           </h2>
           <p>
-            В самом сердце Дубая наши мастера дарят каждому изделию свою неповторимую, спокойную жизнь. Создано, чтобы служить вечно.
+            В самом сердце Дубая наши мастера дарят каждому изделию свою неповторимую, спокойную
+            жизнь. Создано, чтобы служить вечно.
           </p>
-          <a href="/about" className="light-link">НАША МАСТЕРСКАЯ <Icon name="arrow" /></a>
+          <a href="/about" className="light-link">
+            НАША МАСТЕРСКАЯ <Icon name="arrow" />
+          </a>
         </div>
         <div className="atelier-image">
           <Image
@@ -128,10 +125,10 @@ export default function HomePage() {
           <br />
           лучше <em>увидеть</em> лично.
         </h2>
-          <a href="/about" className="text-link appointment-button">КОНТАКТЫ <Icon name="arrow" /></a>
+        <a href="/about" className="text-link appointment-button">
+          КОНТАКТЫ <Icon name="arrow" />
+        </a>
       </section>
-
-      <Footer />
     </main>
   );
 }

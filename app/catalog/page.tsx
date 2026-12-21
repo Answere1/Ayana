@@ -1,5 +1,3 @@
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { cards } from "@/data/catalog";
 import CatalogClient from "./CatalogClient";
 import "./module-catalog.css";
@@ -11,11 +9,5 @@ export const metadata = {
 };
 
 export default function CatalogPage() {
-  return (
-    <>
-      <Header />
-      <CatalogClient products={cards} />
-      <Footer />
-    </>
-  );
+  return <CatalogClient products={cards} />;
 }

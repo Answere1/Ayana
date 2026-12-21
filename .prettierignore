@@ -1,0 +1,6 @@
+.next/
+out/
+public/
+next-env.d.ts
+pnpm-lock.yaml
+data/**/*.json

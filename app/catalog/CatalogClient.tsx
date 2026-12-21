@@ -44,7 +44,10 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
   const priceFilter = minPrice !== "" || maxPrice !== "";
   function accepts(product: CatalogCard, skip?: FilterKey) {
     if (!matches(product.searchText, query)) return false;
-    if (priceFilter && (product.price === null || product.price < minimum || product.price > maximum))
+    if (
+      priceFilter &&
+      (product.price === null || product.price < minimum || product.price > maximum)
+    )
       return false;
     return groups.every(({ key }) => {
       const chosen = filters[key];
@@ -82,7 +85,7 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
 
   return (
     <>
-      <main className="catalog-page" id="top">
+      <main className="catalog-page">
         <div className="catalog-layout">
           <aside
             className={`catalog-sidebar${mobileFilters ? " catalog-sidebar-open" : ""}`}
@@ -216,7 +219,11 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
               </button>
               <div className="catalog-sort">
                 <label htmlFor="catalog-sort">Сортировка:</label>
-                <select id="catalog-sort" value={sort} onChange={(event) => setSort(event.target.value)}>
+                <select
+                  id="catalog-sort"
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value)}
+                >
                   <option value="popular">По популярности</option>
                   <option value="price-low">Сначала дешевле</option>
                   <option value="price-high">Сначала дороже</option>
@@ -231,7 +238,10 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
                   onClick={() => setView("grid")}
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" fill="currentColor" />
+                    <path
+                      d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+                      fill="currentColor"
+                    />
                   </svg>
                 </button>
                 <button

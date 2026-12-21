@@ -41,12 +41,12 @@ function tracked() {
 }
 
 function verifyImage(path, location) {
-  const fail = message => imageErrors.push(location + " — " + message);
+  const fail = (message) => imageErrors.push(location + " — " + message);
   if (!nonempty(path) || !path.startsWith("/") || /[\\?#\x00]/.test(path)) {
     return fail("некорректный путь " + JSON.stringify(path));
   }
   const parts = path.slice(1).split("/");
-  if (parts.some(part => !part || part === "." || part === "..")) {
+  if (parts.some((part) => !part || part === "." || part === "..")) {
     return fail("некорректный путь " + path);
   }
   const actual = [];
@@ -63,11 +63,11 @@ function verifyImage(path, location) {
       actual.push(part);
       continue;
     }
-    const candidates = names.filter(name => name.toLowerCase() === part.toLowerCase());
+    const candidates = names.filter((name) => name.toLowerCase() === part.toLowerCase());
     if (candidates.length > 1) return fail("несколько вариантов имени " + candidates.join(", "));
     if (!candidates.length) {
       const stem = part.replace(/\.[^.]+$/, "").toLowerCase();
-      const similar = names.filter(n => n.replace(/\.[^.]+$/, "").toLowerCase() === stem);
+      const similar = names.filter((n) => n.replace(/\.[^.]+$/, "").toLowerCase() === stem);
       const clue = similar.length ? " Похожее имя в этой папке — " + similar.join(", ") + "." : "";
       return fail("не найден public" + path + ". Проверь " + part + "." + clue);
     }
@@ -89,7 +89,9 @@ function verifyImage(path, location) {
       caseWarnings.push(location + " — " + pair + ". Путь из JSON доступен и совпадает с Git.");
       return;
     }
-    return fail(pair + ". Имя в Git совпадает с JSON. Переименуй локальный файл через временное имя.");
+    return fail(
+      pair + ". Имя в Git совпадает с JSON. Переименуй локальный файл через временное имя.",
+    );
   }
   fail(pair + ". Сверь путь в images с именем файла, включая регистр букв.");
 }
@@ -115,7 +117,10 @@ for (const category of files) {
     const check = (ok, msg) => assert(ok, file + ".json / " + p.id + " — " + msg);
     check(p.category === category, "проверь category");
     check(nonempty(p.id) && !ids.has(p.id), "пустой или повторный id");
-    check(nonempty(p.slug) && key.test(p.slug) && !slugs.has(p.slug), "некорректный или повторный slug");
+    check(
+      nonempty(p.slug) && key.test(p.slug) && !slugs.has(p.slug),
+      "некорректный или повторный slug",
+    );
     ids.add(p.id);
     slugs.add(p.slug);
     check(nonempty(p.name) && nonempty(p.description), "добавь название и описание");

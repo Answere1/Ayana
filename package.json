@@ -7,7 +7,9 @@
     "dev": "node scripts/check-catalog.mjs && next dev",
     "build": "node scripts/check-catalog.mjs && next build && node scripts/fix-next-export.cjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "format": "prettier --write app components data lib types scripts",
+    "format:check": "prettier --check app components data lib types scripts"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -21,6 +23,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "prettier": "3.10.3",
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "4.161.0"

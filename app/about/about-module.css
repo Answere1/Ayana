@@ -1,355 +1,352 @@
-
 .ayana-about-page {
-    color: #111;
-    background: #fff;
-    padding: 28px 95px 0;
+  color: #111;
+  background: #fff;
+  padding: 28px 95px 0;
 }
 
 .ayana-about-breadcrumbs,
 .ayana-about-intro,
 .ayana-about-contacts {
-    max-width: 1440px;
-    margin-left: auto;
-    margin-right: auto
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .ayana-about-breadcrumbs {
-    display: flex;
-    gap: 12px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: #777;
-    margin-bottom: 34px
+  display: flex;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777;
+  margin-bottom: 34px;
 }
 
 .ayana-about-breadcrumbs a:hover {
-    text-decoration: underline
+  text-decoration: underline;
 }
 
 .ayana-about-intro {
-    display: grid;
-    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
-    gap: 54px;
-    align-items: center;
-    padding: 0 0 46px
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 54px;
+  align-items: center;
+  padding: 0 0 46px;
 }
 
 .ayana-about-copy {
-    min-width: 0
+  min-width: 0;
 }
 
 .ayana-about-eyebrow {
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    line-height: 1.5 !important;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: #95752b;
-    margin: 0 0 18px !important
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #95752b;
+  margin: 0 0 18px !important;
 }
 
 .ayana-about-copy h1 {
-    font-size: clamp(35px, 3.7vw, 60px);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -.035em;
-    margin: 0 0 28px
+  font-size: clamp(35px, 3.7vw, 60px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0 0 28px;
 }
 
-.ayana-about-copy>p:not(.ayana-about-eyebrow) {
-    font-size: clamp(15px, 1.3vw, 19px);
-    font-weight: 400;
-    line-height: 1.55;
-    margin: 0 0 16px;
-    max-width: 520px
+.ayana-about-copy > p:not(.ayana-about-eyebrow) {
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0 0 16px;
+  max-width: 520px;
 }
 
 .ayana-about-catalog-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 19px;
-    font-weight: 400;
-    line-height: 1.4;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 3px;
-    margin-top: 11px
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.4;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  margin-top: 11px;
 }
 
 .ayana-about-catalog-link span {
-    transition: transform .2s
+  transition: transform 0.2s;
 }
 
 .ayana-about-catalog-link:hover span {
-    transform: translateX(4px)
+  transform: translateX(4px);
 }
 
 .ayana-about-photo {
-    position: relative;
-    aspect-ratio: 1.65;
-    overflow: hidden;
-    background: #eee8df
+  position: relative;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  background: #eee8df;
 }
-    
+
 .ayana-about-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .ayana-about-photo1 {
-    position: relative;
-    aspect-ratio: 1.65;
-    overflow: hidden;
-    background: #eee8df
+  position: relative;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  background: #eee8df;
 }
 
 .ayana-about-photo1 img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-position: center
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-position: center;
 }
 
 .ayana-about-contacts {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 70px;
-    padding: 44px 0 52px;
-    border-top: 1px solid #ccc;
-    scroll-margin-top: 24px
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 70px;
+  padding: 44px 0 52px;
+  border-top: 1px solid #ccc;
+  scroll-margin-top: 24px;
 }
 
 .ayana-about-anchor {
-    position: absolute;
-    top: 0;
-    left: 0
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .ayana-about-invitation h2 {
-    font-size: clamp(32px, 3.1vw, 49px);
-    font-weight: 400;
-    line-height: 1.12;
-    letter-spacing: -.025em;
-    margin: 0 0 16px
+  font-size: clamp(32px, 3.1vw, 49px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 16px;
 }
 
-.ayana-about-invitation>p:not(.ayana-about-pending) {
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.6;
-    margin: 0;
-    max-width: 490px
+.ayana-about-invitation > p:not(.ayana-about-pending) {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 490px;
 }
 
 .ayana-about-whatsapp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 30px;
-    padding: 14px 22px;
-    background: #111;
-    color: #fff;
-    border: 1px solid #111;
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.4;
-    cursor: pointer;
-    text-decoration: none
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 30px;
+  padding: 14px 22px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .ayana-about-whatsapp:hover:not(:disabled) {
-    background: #302b23
+  background: #302b23;
 }
 
 .ayana-about-whatsapp:disabled {
-    cursor: not-allowed;
-    opacity: .55
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .ayana-about-pending {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: #888;
-    margin: 10px 0 0
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #888;
+  margin: 10px 0 0;
 }
 
 .ayana-about-contact-list {
-    padding: 80px 0;
-    min-width: 0
+  padding: 80px 0;
+  min-width: 0;
 }
 
 .ayana-about-contact-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 17px 0;
-    border-bottom: 1px solid #ccc;
-    text-decoration: none;
-    color: inherit
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid #ccc;
+  text-decoration: none;
+  color: inherit;
 }
 
 .ayana-about-contact-row:first-child {
-    padding-top: 6px
+  padding-top: 6px;
 }
 
 .ayana-about-contact-label {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 21px;
-    font-weight: 400;
-    line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .ayana-about-contact-label svg {
-    flex-shrink: 0;
-    display: block
+  flex-shrink: 0;
+  display: block;
 }
 
 .ayana-about-contact-value {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
-    text-align: right;
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.4;
-    overflow-wrap: anywhere
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .ayana-about-contact-pending .ayana-about-contact-value {
-    color: #000000
+  color: #000000;
 }
 
 .ayana-about-contact-row[href]:hover {
-    background: #faf9f6
+  background: #faf9f6;
 }
 
 .ayana-about-page a:focus-visible,
 .ayana-about-page button:focus-visible {
-    outline: 2px solid #95752b;
-    outline-offset: 5px
+  outline: 2px solid #95752b;
+  outline-offset: 5px;
 }
 
-@media(max-width:1100px) {
-    .ayana-about-intro {
-        gap: 30px
-    }
+@media (max-width: 1100px) {
+  .ayana-about-intro {
+    gap: 30px;
+  }
 
-    .ayana-about-contacts {
-        gap: 35px
-    }
+  .ayana-about-contacts {
+    gap: 35px;
+  }
 
-    .ayana-about-contact-label {
-        font-size: 16px;
-        gap: 12px
-    }
+  .ayana-about-contact-label {
+    font-size: 16px;
+    gap: 12px;
+  }
 
-    .ayana-about-contact-value {
-        font-size: 14px
-    }
+  .ayana-about-contact-value {
+    font-size: 14px;
+  }
 
-    .ayana-about-copy h1 {
-        font-size: 42px
-    }
+  .ayana-about-copy h1 {
+    font-size: 42px;
+  }
 }
 
-@media(max-width:800px) {
-    .ayana-about-page {
-        padding: 24px 5% 0
-    }
+@media (max-width: 800px) {
+  .ayana-about-page {
+    padding: 24px 5% 0;
+  }
 
-    .ayana-about-breadcrumbs {
-        margin-bottom: 25px
-    }
+  .ayana-about-breadcrumbs {
+    margin-bottom: 25px;
+  }
 
-    .ayana-about-intro {
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding-bottom: 35px
-    }
+  .ayana-about-intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 35px;
+  }
 
-    .ayana-about-copy h1 {
-        font-size: clamp(35px, 8vw, 49px);
-        max-width: 600px
-    }
+  .ayana-about-copy h1 {
+    font-size: clamp(35px, 8vw, 49px);
+    max-width: 600px;
+  }
 
-    .ayana-about-copy>p:not(.ayana-about-eyebrow) {
-        font-size: 16px
-    }
+  .ayana-about-copy > p:not(.ayana-about-eyebrow) {
+    font-size: 16px;
+  }
 
-    .ayana-about-photo {
-        aspect-ratio: 1.6
-    }
+  .ayana-about-photo {
+    aspect-ratio: 1.6;
+  }
 
-    .ayana-about-contacts {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        padding: 32px 0 40px
-    }
+  .ayana-about-contacts {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px 0 40px;
+  }
 
-    .ayana-about-invitation h2 {
-        font-size: 35px
-    }
+  .ayana-about-invitation h2 {
+    font-size: 35px;
+  }
 
-    .ayana-about-whatsapp {
-        margin-top: 22px
-    }
+  .ayana-about-whatsapp {
+    margin-top: 22px;
+  }
 
-    .ayana-about-contact-label {
-        font-size: 16px
-    }
+  .ayana-about-contact-label {
+    font-size: 16px;
+  }
 
-    .ayana-about-contact-row {
-        gap: 16px
-    }
+  .ayana-about-contact-row {
+    gap: 16px;
+  }
 
-    .ayana-about-contact-value {
-        font-size: 14px
-    }
+  .ayana-about-contact-value {
+    font-size: 14px;
+  }
 }
 
-@media(max-width:420px) {
-    .ayana-about-contact-row {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px
-    }
+@media (max-width: 420px) {
+  .ayana-about-contact-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
 
-    .ayana-about-contact-value {
-        text-align: left;
-        justify-content: flex-start;
-        padding-left: 44px
-    }
+  .ayana-about-contact-value {
+    text-align: left;
+    justify-content: flex-start;
+    padding-left: 44px;
+  }
 
-    .ayana-about-whatsapp {
-        width: 100%;
-        box-sizing: border-box
-    }
+  .ayana-about-whatsapp {
+    width: 100%;
+    box-sizing: border-box;
+  }
 
-    .ayana-about-copy h1 {
-        font-size: 35px
-    }
+  .ayana-about-copy h1 {
+    font-size: 35px;
+  }
 }
 
-@media(prefers-reduced-motion:reduce) {
-    .ayana-about-catalog-link span {
-        transition: none
-    }
+@media (prefers-reduced-motion: reduce) {
+  .ayana-about-catalog-link span {
+    transition: none;
+  }
 }
 
-
-
-.mapContainer iframe{
+.mapContainer iframe {
   width: 100%;
   height: 400px;
   overflow: hidden;

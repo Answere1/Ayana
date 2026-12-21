@@ -27,7 +27,8 @@ export const collectionName = (p: Product) => (p.collection ? collectionNames[p.
 export const metalName = (p: Product) => metals[p.metal.type];
 export const stoneName = (s: Stone) => stones[s.type];
 export const stoneOrigin = (s: Stone) => (s.origin ? origins[s.origin] : null);
-export const carats = (s: Stone) => (s.carat === null ? null : s.carat.toLocaleString("ru-RU") + " кт");
+export const carats = (s: Stone) =>
+  s.carat === null ? null : s.carat.toLocaleString("ru-RU") + " кт";
 
 export const cards: CatalogCard[] = products.map((p) => ({
   id: p.id,
