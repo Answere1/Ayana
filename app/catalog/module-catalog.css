@@ -3,7 +3,6 @@
     background: #fff;
     color: #111;
     min-height: 70vh;
-    font-family: "Inter" sans-serif;
     padding: 34px 92px 90px
 }
 
@@ -18,7 +17,6 @@
 .catalog-sidebar {
     padding-top: 65px;
     min-width: 0;
-    font-family: 'Inter' sans-serif;
 }
 
 .catalog-filter-heading {
@@ -29,7 +27,9 @@
 }
 
 .catalog-filter-heading h2 {
-    font: 400 27px/1.2 Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.2;
     margin: 0
 }
 
@@ -37,7 +37,8 @@
     border: 0;
     background: none;
     color: #777;
-    font: 13px Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
     cursor: pointer;
     padding: 8px 0
 }
@@ -62,7 +63,8 @@
 }
 
 .catalog-filter-group summary span {
-    font: 20px Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 400;
     transition: transform .2s
 }
 
@@ -117,7 +119,8 @@
     border: 1px solid #bdbdbd;
     border-radius: 4px;
     padding: 12px;
-    font: 14px Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
     background: #fff;
     color: #111
 }
@@ -131,7 +134,8 @@
 .catalog-price-ranges label {
     display: grid;
     gap: 7px;
-    font: 12px Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
     color: #666
 }
 
@@ -142,7 +146,9 @@
 }
 
 .catalog-price-error {
-    font: 12px/1.5 Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
     color: #8e3b32;
     margin-top: 12px
 }
@@ -164,7 +170,9 @@
 }
 
 .catalog-content h1 {
-    font: 400 48px/1.1 Georgia, serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.1;
     margin: 0 0 12px
 }
 
@@ -185,7 +193,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Inter' sans-serif;
     font-size: 14px;
 }
 
@@ -196,7 +203,6 @@
     min-width: 200px;
     background: #fff;
     color: #111;
-    font-family: 'Inter' sans-serif;
     font-size: 14px;
 }
 
@@ -237,7 +243,8 @@
     padding: 8px 0;
     background: #fff;
     color: #111;
-    font: 14px Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
     border-radius: 0
 }
 
@@ -252,7 +259,8 @@
     padding: 7px 10px;
     border: 1px solid #ddd;
     background: #f7f7f7;
-    font: 12px Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
     cursor: pointer;
     color: #333
 }
@@ -303,14 +311,12 @@
 }
 
 .catalog-product-info h2 {
-    font-family: 'Inter' sans-serif;
     font-size: 17px;
     font-weight: 400;
     margin: 0 0 4px
 }
 
 .catalog-product-price {
-    font-family: 'Inter' sans-serif;
     font-size: 17px;
     font-weight: 400;
     margin: 0
@@ -355,7 +361,8 @@
 }
 
 .catalog-empty h2 {
-    font: 400 30px Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
     margin: 0 0 12px
 }
 
@@ -371,7 +378,8 @@
     color: #fff;
     border: 1px solid #211e1b;
     padding: 13px 22px;
-    font: 13px Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
     cursor: pointer
 }
 
@@ -383,12 +391,15 @@
 }
 
 .catalog-modal-content .catalog-modal-price {
-    font: 26px Georgia, serif !important;
+    font-size: 26px !important;
+    font-weight: 400 !important;
     color: #111 !important
 }
 
 .catalog-specs {
-    font: 14px/1.7 Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
     margin: 18px 0
 }
 
@@ -437,6 +448,10 @@
 }
 
 @media(max-width:1200px) {
+    .catalog-page {
+        padding-inline: clamp(2%, calc(50% - 365px), 92px);
+    }
+
     .catalog-layout {
         grid-template-columns: 210px minmax(0, 1fr);
         gap: 30px
@@ -503,7 +518,8 @@
         background: #fff;
         color: #111;
         padding: 9px 12px;
-        font: 13px Arial, sans-serif;
+        font-size: 13px;
+        font-weight: 400;
         cursor: pointer
     }
 
@@ -514,7 +530,8 @@
         background: #211e1b;
         color: #fff;
         border: 0;
-        font: 14px Arial, sans-serif
+        font-size: 14px;
+        font-weight: 400;
     }
 
     .catalog-toolbar {
@@ -599,10 +616,6 @@
     object-fit: contain;
 
     box-sizing: border-box;
-}
-
-/* Изменить название */
-.catalog-card--cuchon-ring .catalog-product-info h2 {
 }
 
 

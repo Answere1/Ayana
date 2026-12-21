@@ -3,7 +3,6 @@
     color: #111;
     background: #fff;
     padding: 28px 95px 0;
-    font-family: Arial, Helvetica, sans-serif
 }
 
 .ayana-about-breadcrumbs,
@@ -17,7 +16,9 @@
 .ayana-about-breadcrumbs {
     display: flex;
     gap: 12px;
-    font: 14px/1.5 Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
     color: #777;
     margin-bottom: 34px
 }
@@ -39,7 +40,9 @@
 }
 
 .ayana-about-eyebrow {
-    font: 500 13px/1.5 Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
     letter-spacing: .18em;
     text-transform: uppercase;
     color: #95752b;
@@ -47,13 +50,17 @@
 }
 
 .ayana-about-copy h1 {
-    font: 400 clamp(35px, 3.7vw, 60px)/1.05 Georgia, "Times New Roman", serif;
+    font-size: clamp(35px, 3.7vw, 60px);
+    font-weight: 400;
+    line-height: 1.05;
     letter-spacing: -.035em;
     margin: 0 0 28px
 }
 
 .ayana-about-copy>p:not(.ayana-about-eyebrow) {
-    font: 400 clamp(15px, 1.3vw, 19px)/1.55 Arial, Helvetica, sans-serif;
+    font-size: clamp(15px, 1.3vw, 19px);
+    font-weight: 400;
+    line-height: 1.55;
     margin: 0 0 16px;
     max-width: 520px
 }
@@ -62,7 +69,9 @@
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    font: 19px/1.4 Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 1.4;
     border-bottom: 1px solid currentColor;
     padding-bottom: 3px;
     margin-top: 11px
@@ -122,13 +131,17 @@
 }
 
 .ayana-about-invitation h2 {
-    font: 400 clamp(32px, 3.1vw, 49px)/1.12 Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 3.1vw, 49px);
+    font-weight: 400;
+    line-height: 1.12;
     letter-spacing: -.025em;
     margin: 0 0 16px
 }
 
 .ayana-about-invitation>p:not(.ayana-about-pending) {
-    font: 16px/1.6 Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
     margin: 0;
     max-width: 490px
 }
@@ -143,7 +156,9 @@
     background: #111;
     color: #fff;
     border: 1px solid #111;
-    font: 17px/1.4 Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.4;
     cursor: pointer;
     text-decoration: none
 }
@@ -158,7 +173,9 @@
 }
 
 .ayana-about-pending {
-    font: 12px/1.5 Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
     color: #888;
     margin: 10px 0 0
 }
@@ -187,7 +204,9 @@
     display: flex;
     align-items: center;
     gap: 18px;
-    font: 21px/1.4 Arial, Helvetica, sans-serif
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.4;
 }
 
 .ayana-about-contact-label svg {
@@ -201,7 +220,9 @@
     justify-content: flex-end;
     gap: 16px;
     text-align: right;
-    font: 18px/1.4 Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
     overflow-wrap: anywhere
 }
 

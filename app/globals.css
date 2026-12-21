@@ -16,7 +16,8 @@ input {
 }
 
 button {
-    color: inherit
+    color: inherit;
+    font: inherit;
 }
 
 img {
@@ -26,10 +27,6 @@ img {
 
 svg {
     display: block;
-}
-
-button {
-    font: inherit
 }
 
 button:focus-visible,
@@ -53,14 +50,19 @@ input:focus-visible {
 }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    font-family: var(--font-site), system-ui, sans-serif;
+}
+
+button, input, select, textarea, option, optgroup, dialog,
+code, pre, kbd, samp, input::file-selector-button {
+    font-family: inherit;
 }
 
 body {
     color: #211e1b;
     background: #f7f5f1;
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif
 }
 
 a {
@@ -68,14 +70,10 @@ a {
     text-decoration: none
 }
 
-button {
-    font: inherit
-}
-
 .announcement {
     color: #f7f4ee;
     letter-spacing: .16em;
-    background: #e5d3b3;
+    background: #92979A;
     justify-content: center;
     align-items: center;
     gap: 10px;
@@ -104,7 +102,6 @@ button {
     align-items: center;
     gap: 40px;
     display: flex;
-    font-family: 'Times new Roman', sans-serif;
 }
 
 .desktop-nav a,
@@ -117,14 +114,12 @@ button {
     text-align: center;
     letter-spacing: .17em;
     white-space: nowrap;
-    font-family: Georgia, serif;
     font-size: 30px
 }
 
 .wordmark span {
     letter-spacing: .28em;
     margin-top: 6px;
-    font-family: Arial, sans-serif;
     font-size: 8px;
     display: block
 }
@@ -196,7 +191,6 @@ button {
 .intro h2,
 .section-heading h2,
 .appointment h2 {
-    font-family: Georgia, Times New Roman, serif;
     font-weight: 400
 }
 
@@ -293,7 +287,6 @@ button {
     color: #69635c;
     max-width: 390px;
     margin: 0 auto 28px;
-    font-family: Georgia, serif;
     font-size: 15px;
     line-height: 1.8
 }
@@ -359,7 +352,6 @@ button {
 
 .feature-note h3 {
     margin: 25px 0 15px;
-    font-family: Georgia, serif;
     font-size: 48px;
     line-height: 1
 }
@@ -369,7 +361,6 @@ button {
     color: #69635c;
     max-width: 280px;
     margin: 0 0 25px;
-    font-family: Georgia, serif;
     font-size: 14px;
     line-height: 1.75
 }
@@ -436,7 +427,6 @@ button {
 
 .product-info h3 {
     margin: 0 0 7px;
-    font-family: Georgia, serif;
     font-size: 15px;
     font-weight: 400
 }
@@ -476,7 +466,9 @@ button {
 .atelier-copy h2 {
     letter-spacing: -.035em;
     margin: 24px 0;
-    font: 400 clamp(43px, 5vw, 63px)/1.03 Georgia, serif
+    font-size: clamp(43px, 5vw, 63px);
+    font-weight: 400;
+    line-height: 1.03;
 }
 
 .atelier-copy>p:not(.eyebrow) {
@@ -589,7 +581,8 @@ button {
         border-bottom: 1px solid #e3ded5;
         justify-content: space-between;
         padding: 17px 0;
-        font: 24px Georgia, serif;
+        font-size: 24px;
+        font-weight: 400;
         display: flex
     }
 
@@ -687,6 +680,10 @@ button {
         padding: 64px 9%
     }
 
+    .atelier-copy h2 {
+        font-size: min(43px, 11.4vw);
+    }
+
     .atelier-image {
         min-height: 410px
     }
@@ -756,13 +753,17 @@ button {
 }
 
 .site-dialog h2 {
-    font: 400 34px/1.1 Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.1;
     margin: 18px 0
 }
 
 .site-dialog p:not(.eyebrow) {
     color: #69635c;
-    font: 15px/1.8 Georgia, serif
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
 }
 
 .site-dialog label {
@@ -777,7 +778,8 @@ button {
     border-bottom: 1px solid #8a775e;
     background: transparent;
     padding: 12px 0;
-    font: 16px Georgia, serif;
+    font-size: 16px;
+    font-weight: 400;
     border-radius: 0;
     color: inherit
 }
@@ -786,7 +788,8 @@ button {
     display: block;
     padding: 18px 0;
     border-bottom: 1px solid #e3ded5;
-    font: 18px Georgia, serif
+    font-size: 18px;
+    font-weight: 400;
 }
 
 #search-results {
@@ -832,7 +835,9 @@ button {
 
 .popular-heading h2 {
     margin: 0;
-    font: 400 clamp(26px, 2.8vw, 44px)/1.15 Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 2.8vw, 44px);
+    font-weight: 400;
+    line-height: 1.15;
     text-transform: uppercase;
     letter-spacing: .025em;
 }
@@ -844,7 +849,9 @@ button {
     flex-shrink: 0;
     padding-bottom: 8px;
     border-bottom: 1px solid currentColor;
-    font: 500 11px/1.4 Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
     text-transform: uppercase;
     letter-spacing: .18em;
 }
@@ -904,18 +911,24 @@ button {
 
 .popular-info h3 {
     margin: 0 0 5px;
-    font: 400 clamp(16px, 1.45vw, 23px)/1.25 Georgia, "Times New Roman", serif;
+    font-size: clamp(16px, 1.45vw, 23px);
+    font-weight: 400;
+    line-height: 1.25;
 }
 
 .popular-detail {
     margin: 0;
     color: #5b5b5b;
-    font: 400 13px/1.5 Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
 }
 
 .popular-price {
     margin: 14px 0 0;
-    font: 400 23px/1.3 Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.3;
 }
 
 @media (max-width: 1000px) {
