@@ -1,0 +1,161 @@
+.page {
+  width: min(88%, 1360px);
+  margin: 0 auto;
+  padding: 34px 0 90px;
+}
+.trail {
+  color: #70685f;
+  font-size: 13px;
+  margin-bottom: 34px;
+  line-height: 1.6;
+}
+.trail a:hover,
+.back:hover {
+  text-decoration: underline;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 7%;
+  align-items: start;
+}
+.photos {
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.photos a {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.page img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.1;
+  object-fit: contain;
+  background: #fff;
+  padding: 6%;
+}
+.info {
+  padding: 5% 0;
+}
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #70685f;
+}
+.info h1,
+.more h2 {
+  margin: 18px 0 24px;
+  font:
+    400 clamp(32px, 3.3vw, 52px) / 1.12 Georgia,
+    serif;
+}
+.price {
+  font:
+    24px Georgia,
+    serif;
+}
+.price del {
+  font-size: 17px;
+  color: #766d61;
+}
+.contact {
+  display: block;
+  text-align: center;
+  background: #211e1b;
+  color: white;
+  padding: 17px;
+  font-size: 15px;
+  margin: 26px 0;
+}
+.contact:hover {
+  background: #443a31;
+}
+.copy {
+  font:
+    18px/1.55 Georgia,
+    serif;
+}
+.specs {
+  margin: 22px 0 32px;
+  font-size: 14px;
+}
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 15px 0;
+  line-height: 1.5;
+  border-bottom: 1px solid #ded9d0;
+}
+.specs dt {
+  color: #70685f;
+  flex-shrink: 0;
+}
+.specs dd {
+  margin: 0;
+  text-align: right;
+}
+.back {
+  font-size: 14px;
+}
+.more {
+  margin-top: 72px;
+}
+.more h2 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+.more > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.more h3 {
+  font:
+    400 19px Georgia,
+    serif;
+  margin: 16px 0 8px;
+}
+.more p {
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .page {
+    width: 90%;
+    padding: 18px 0 55px;
+  }
+  .trail {
+    margin-bottom: 17px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .info {
+    padding: 0;
+  }
+  .info h1 {
+    margin: 10px 0 15px;
+  }
+  .page img {
+    aspect-ratio: 1.25;
+  }
+  .contact {
+    margin: 20px 0;
+  }
+  .more {
+    margin-top: 48px;
+  }
+  .more > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .more h3 {
+    font-size: 17px;
+  }
+}

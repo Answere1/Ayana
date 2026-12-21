@@ -1,3 +1,4 @@
+import contacts from "@/data/contacts.json";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,14 +10,6 @@ import "./about-module.css";
 export const metadata: Metadata = {
     title: "О нас и контакты — AYANA",
     description: "О бренде AYANA. Свяжитесь с нами, чтобы выбрать украшение и узнать подробности.",
-};
-
-
-const contacts = {
-    whatsappNumber: "+7 700 509 6169", 
-    instagramUrl: "https://www.instagram.com/ayana_dubai/", 
-    email: "ismagambetova.anelya1@gmail.com", 
-    meetingText: "Туран 55/4, Астана, Казахстан",
 };
 
 function ContactIcon({ name }: { name: "whatsapp" | "instagram" | "email" | "meeting" }) {
@@ -38,10 +31,10 @@ export default function AboutPage() {
     const email = contacts.email.trim();
     const instagram = contacts.instagramUrl.trim();
     const rows = [
-        { icon: "whatsapp" as const, label: "WhatsApp", text: phone ? "+7 700 509 6169" : "", href: whatsapp },
-        { icon: "instagram" as const, label: "Instagram", text: instagram ? "@ayana_dubai" : "", href: instagram },
-        { icon: "email" as const, label: "Электронная почта", text: email || "ismagambetova.anelya1@gmail.com", href: "" },
-        { icon: "meeting" as const, label: "Адрес", text: contacts.meetingText || "лоба", href: "" },
+        { icon: "whatsapp" as const, label: "WhatsApp", text: contacts.whatsappNumber, href: whatsapp },
+        { icon: "instagram" as const, label: "Instagram", text: instagram ? "@" + instagram.split("/").filter(Boolean).pop() : "", href: instagram },
+        { icon: "email" as const, label: "Электронная почта", text: email, href: email ? `mailto:${email}` : "" },
+        { icon: "meeting" as const, label: "Адрес", text: contacts.meetingText, href: "" },
     ];
 
     return <>

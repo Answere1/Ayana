@@ -1,0 +1,843 @@
+[
+  {
+    "id": "cuchon-ring",
+    "slug": "cuchon-ring",
+    "name": "Кольцо Солитер",
+    "category": "rings",
+    "collection": null,
+    "price": 900000,
+    "oldPrice": null,
+    "metal": {
+      "type": "yellow-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 2,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/cuchon1.png"
+    ],
+    "description": "Кольцо с бриллиантом в жёлтом золоте.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 0
+  },
+  {
+    "id": "oceanheart-ring",
+    "slug": "oceanheart-ring",
+    "name": "Кольцо Сердце Океана",
+    "category": "rings",
+    "collection": null,
+    "price": 820000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.48,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": 1.2,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/oceanheart.PNG"
+    ],
+    "description": "Кольцо с природным сапфиром в обрамлении бриллиантов.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 1
+  },
+  
+  {
+    "id": "royalsapphire-ring",
+    "slug": "royalsapphire-ring",
+    "name": "Кольцо Королевский Сапфир",
+    "category": "rings",
+    "collection": null,
+    "price": 789000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.57,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": 0.82,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": "Royal Blue",
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/royalsapphire.PNG"
+    ],
+    "description": "Кольцо с сапфиром оттенка Royal Blue и бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 2
+  },
+  {
+    "id": "senssapphire-ring",
+    "slug": "senssapphire-ring",
+    "name": "Кольцо Чувственный Сапфир",
+    "category": "rings",
+    "collection": null,
+    "price": 1359000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": null,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": null,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": null,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/senssapphire.PNG"
+    ],
+    "description": "Кольцо с сапфиром в обрамлении природных бриллиантов.",
+    "sizes": [],
+    "featured": true,
+    "featuredOrder": 2,
+    "isNew": false,
+    "published": true,
+    "rank": 3
+  },
+  {
+    "id": "sapphiredefault",
+    "slug": "sapphiredefault",
+    "name": "Сапфир кольцо",
+    "category": "rings",
+    "collection": null,
+    "price": 519000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.32,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": 1.12,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/sapphiredefault.PNG"
+    ],
+    "description": "Кольцо из белого золота с сапфиром и бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 4
+  },
+  {
+    "id": "turmaline",
+    "slug": "turmaline",
+    "name": "Кольцо Турмалин",
+    "category": "rings",
+    "collection": null,
+    "price": 679000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.54,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "tourmaline",
+        "carat": 1.29,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/turmaline.PNG"
+    ],
+    "description": "Кольцо с природным турмалином и бриллиантами.",
+    "sizes": [],
+    "featured": true,
+    "featuredOrder": 1,
+    "isNew": false,
+    "published": true,
+    "rank": 5
+  },
+  {
+    "id": "emerald-ring",
+    "slug": "emerald-ring",
+    "name": "Изумрудное кольцо",
+    "category": "rings",
+    "collection": null,
+    "price": 789000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.6,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "emerald",
+        "carat": 0.8,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/emerald.PNG"
+    ],
+    "description": "Кольцо с природным изумрудом и бриллиантами.",
+    "sizes": [],
+    "featured": true,
+    "featuredOrder": 3,
+    "isNew": false,
+    "published": true,
+    "rank": 6
+  },
+  {
+    "id": "turmaline-oval-ring",
+    "slug": "turmaline-oval-ring",
+    "name": "Турмалиновое овальное кольцо",
+    "category": "rings",
+    "collection": null,
+    "price": 589000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": null,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.45,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "tourmaline",
+        "carat": 1,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/turmalineoval.png"
+    ],
+    "description": "Овальное кольцо с турмалином и бриллиантом.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 7
+  },
+  {
+    "id": "sapphire-marquise-ring",
+    "slug": "sapphire-marquise-ring",
+    "name": "Сапфировое кольцо Маркиз",
+    "category": "rings",
+    "collection": null,
+    "price": 899000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.42,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": 1.2,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [],
+    "description": "Кольцо сапфир с огранкой Маркиз. 0.42 карата природных бриллиантов, 1.20 карата природного камня, 750 проба белого золота",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": false,
+    "rank": 8
+  },
+  {
+    "id": "velicolepie-ring",
+    "slug": "velicolepie-ring",
+    "name": "Кольцо Великолепие",
+    "category": "rings",
+    "collection": null,
+    "price": 1039000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": null,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": null,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/velicolepie.png"
+    ],
+    "description": "Кольцо авторского дизайна с сапфиром и бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 9
+  },
+  {
+    "id": "sapphirefull-ring",
+    "slug": "sapphirefull-ring",
+    "name": "Кольцо Сапфир",
+    "category": "rings",
+    "collection": null,
+    "price": 1469000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 1.62,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": 0.95,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/sapphirefull.PNG"
+    ],
+    "description": "Кольцо из белого золота с сапфиром и бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 10
+  },
+  {
+    "id": "rubin-baguette-ring",
+    "slug": "rubin-baguette-ring",
+    "name": "Рубиновое багетное кольцо",
+    "category": "rings",
+    "collection": null,
+    "price": 1489000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 1.11,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "ruby",
+        "carat": 1.32,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/rubin2.png"
+    ],
+    "description": "Багетное кольцо с рубином и бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 11
+  },
+  {
+    "id": "rubin-ring",
+    "slug": "rubin-ring",
+    "name": "Рубиновое кольцо",
+    "category": "rings",
+    "collection": null,
+    "price": 849000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.32,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "ruby",
+        "carat": 2.38,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/rubin.PNG"
+    ],
+    "description": "Кольцо с природным рубином и бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 12
+  },
+  {
+    "id": "rubinlab-ring",
+    "slug": "rubinlab-ring",
+    "name": "Рубиновое кольцо LabGrown",
+    "category": "rings",
+    "collection": null,
+    "price": 600000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 2.13,
+        "origin": "lab",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "ruby",
+        "carat": null,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/rubinlabw.png"
+    ],
+    "description": "Кольцо с природным рубином и лабораторными бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 13
+  },
+  {
+    "id": "topas-heart-ring",
+    "slug": "topas-heart-ring",
+    "name": "Кольцо Топаз",
+    "category": "rings",
+    "collection": null,
+    "price": 500000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": null,
+        "origin": "lab",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "topaz",
+        "carat": 2.1,
+        "origin": null,
+        "quantity": null,
+        "cut": "Сердце",
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/topasheart.png"
+    ],
+    "description": "Кольцо с топазом в огранке «Сердце» и лабораторными бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 14
+  },
+  {
+    "id": "halfround-ring",
+    "slug": "halfround-ring",
+    "name": "Кольцо полудорожка",
+    "category": "rings",
+    "collection": null,
+    "price": 750000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": null,
+        "origin": "natural",
+        "quantity": null,
+        "cut": "Круг",
+        "color": null,
+        "clarity": "VS-SI"
+      }
+    ],
+    "images": [],
+    "description": "Кольцо полудорожка Round Cut. Природные бриллианты VS-SI, белое золото 750 пробы.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": false,
+    "rank": 15
+  },
+  {
+    "id": "eternity-ring",
+    "slug": "eternity-ring",
+    "name": "Кольцо дорожка",
+    "category": "rings",
+    "collection": null,
+    "price": 1050000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 1.26,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/eternity.png"
+    ],
+    "description": "Кольцо-дорожка Eternity с природными бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 16
+  },
+  {
+    "id": "sapphire-green-ring",
+    "slug": "sapphire-green-ring",
+    "name": "Кольцо зеленый Сапфир",
+    "category": "rings",
+    "collection": null,
+    "price": null,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": null,
+        "origin": null,
+        "quantity": 2,
+        "cut": "Маркиз",
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "sapphire",
+        "carat": 1.5,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": "Зелёный",
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/sapphiregreen.png"
+    ],
+    "description": "Кольцо с зелёным сапфиром и бриллиантами в огранке «Маркиз».",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 17
+  },
+  {
+    "id": "aquamarinedef",
+    "slug": "aquamarinedef",
+    "name": "Кольцо с аквамаринами",
+    "category": "rings",
+    "collection": null,
+    "price": null,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": null,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "aquamarine",
+        "carat": null,
+        "origin": null,
+        "quantity": 2,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/aquamarinedef.png"
+    ],
+    "description": "Кольцо с двумя аквамаринами в белом золоте.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 22
+  },
+  {
+    "id": "love",
+    "slug": "love",
+    "name": "Кольцо Love",
+    "category": "rings",
+    "collection": null,
+    "price": 919000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.56,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/love.PNG"
+    ],
+    "description": "Кольцо Love с бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 23
+  }
+]

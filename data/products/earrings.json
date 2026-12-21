@@ -1,0 +1,114 @@
+[
+  {
+    "id": "puset-studs",
+    "slug": "puset-studs",
+    "name": "Серьги пусеты",
+    "category": "earrings",
+    "collection": null,
+    "price": 519000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": null,
+        "origin": null,
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/puset.PNG"
+    ],
+    "description": "Пусеты из белого золота.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 18
+  },
+  {
+    "id": "puset-square-studs",
+    "slug": "puset-square-studs",
+    "name": "Серьги пусеты Квадрат",
+    "category": "earrings",
+    "collection": null,
+    "price": 950000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.9,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [],
+    "description": "Пусеты Квадратной огранки. Природные бриллианты 0.9 карат, белое золото 750 пробы.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": false,
+    "rank": 19
+  },
+  {
+    "id": "puset-aquamarine-studs",
+    "slug": "puset-aquamarine-studs",
+    "name": "Серьги пусеты Аквамариновые Сердца",
+    "category": "earrings",
+    "collection": null,
+    "price": 350000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 0.9,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      },
+      {
+        "type": "aquamarine",
+        "carat": null,
+        "origin": null,
+        "quantity": null,
+        "cut": "Сердце",
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [
+      "/assets/catalog/aquamarine.png"
+    ],
+    "description": "Пусеты с аквамаринами в огранке «Сердце» и бриллиантами.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": true,
+    "rank": 20
+  }
+]

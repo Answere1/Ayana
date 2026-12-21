@@ -1,14 +1,17 @@
-export interface Product {
-    id: string;
-    name: string;
-    detail: string;
-    price: string;
-    image: string;
-}
+// Проекция для существующей главной страницы. Источник данных — data/products/*.json.
+import { productImage } from "@/lib/product-images";
+import { featuredProducts, carats, stoneName } from "./catalog";
+import { money, productUrl } from "@/lib/catalog";
 
+export const products = featuredProducts.map((p) => ({
+  id: p.id,
+  href: productUrl(p.slug),
+  // Сохраняем позиционирование фотографии по старому CSS-классу.
+  imageClass: p.id === "turmaline" ? "laurence" : p.id,
+  name: p.name,
+  image: productImage(p.images[0], "preview"),
+  price: money(p.price),
+  detail: p.stones.map((s) => [stoneName(s), carats(s)].filter(Boolean).join(" ")).join(" · "),
+}));
 
-export const products: Product[] = [
-    { id: "laurence", name: "Кольцо Турмалин", detail: "0,54 карат бриллиантов, 1,29 карат турмалин", price: "679 000 ₸", image: "/assets/catalog/turmaline.png" },
-    { id: "classic-studs", name: "Кольцо Сапфир", detail: "бриллианты 1,71 карат, 0,78 карат сапфир", price: "1 359 000 ₸", image: "/assets/catalog/senssapphire.png" },
-    { id: "wildflower", name: "Изумрудное кольцо", detail: "бриллианты 0,60 карат, изумруд 0,80 карат", price: "789 000 ₸", image: "/assets/catalog/emerald.png" },
-];
+export type Product = (typeof products)[number];

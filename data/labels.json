@@ -1,0 +1,21 @@
+{
+  "metals": {
+    "yellow-gold": "Желтое золото",
+    "white-gold": "Белое золото",
+    "rose-gold": "Розовое золото",
+    "platinum": "Платина"
+  },
+  "stones": {
+    "diamond": "Бриллиант",
+    "sapphire": "Сапфир",
+    "emerald": "Изумруд",
+    "ruby": "Рубин",
+    "tourmaline": "Турмалин",
+    "topaz": "Топаз",
+    "aquamarine": "Аквамарин"
+  },
+  "origin": {
+    "lab": "Лабораторный",
+    "natural": "Природный"
+  }
+}

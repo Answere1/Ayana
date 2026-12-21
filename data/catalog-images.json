@@ -1,0 +1,82 @@
+{
+  "/assets/catalog/aquamarine.png": {
+    "preview": "/images/ayana-webp/aquamarine-preview-aa05e98a9d25.webp",
+    "detail": "/images/ayana-webp/aquamarine-detail-93cdfee64a68.webp"
+  },
+  "/assets/catalog/aquamarinedef.png": {
+    "preview": "/images/ayana-webp/aquamarinedef-preview-78bad18e60a2.webp",
+    "detail": "/images/ayana-webp/aquamarinedef-detail-c31a8188cdb9.webp"
+  },
+  "/assets/catalog/cuchon1.png": {
+    "preview": "/images/ayana-webp/cuchon1-preview-3f4ba3490ea3.webp",
+    "detail": "/images/ayana-webp/cuchon1-detail-8b1511804dec.webp"
+  },
+  "/assets/catalog/emerald.PNG": {
+    "preview": "/images/ayana-webp/emerald-preview-dd84b6c257ad.webp",
+    "detail": "/images/ayana-webp/emerald-detail-8a676f635c74.webp"
+  },
+  "/assets/catalog/eternity.png": {
+    "preview": "/images/ayana-webp/eternity-preview-a447dab2692d.webp",
+    "detail": "/images/ayana-webp/eternity-detail-52cc9f8ca246.webp"
+  },
+  "/assets/catalog/love.PNG": {
+    "preview": "/images/ayana-webp/love-preview-5d964699e128.webp",
+    "detail": "/images/ayana-webp/love-detail-7eeb078fe469.webp"
+  },
+  "/assets/catalog/oceanheart.PNG": {
+    "preview": "/images/ayana-webp/oceanheart-preview-a160fc22df1b.webp",
+    "detail": "/images/ayana-webp/oceanheart-detail-fff66c0aaea5.webp"
+  },
+  "/assets/catalog/puset.PNG": {
+    "preview": "/images/ayana-webp/puset-preview-d44a5e374ee6.webp",
+    "detail": "/images/ayana-webp/puset-detail-254ab7ae1cff.webp"
+  },
+  "/assets/catalog/royalsapphire.PNG": {
+    "preview": "/images/ayana-webp/royalsapphire-preview-e56ffc663a8d.webp",
+    "detail": "/images/ayana-webp/royalsapphire-detail-ddfc60b7a37f.webp"
+  },
+  "/assets/catalog/rubin.PNG": {
+    "preview": "/images/ayana-webp/rubin-preview-091d8e3b1096.webp",
+    "detail": "/images/ayana-webp/rubin-detail-bd491eae2a64.webp"
+  },
+  "/assets/catalog/rubin2.png": {
+    "preview": "/images/ayana-webp/rubin2-preview-ff0d5cc6cd5e.webp",
+    "detail": "/images/ayana-webp/rubin2-detail-cc589d6aa72c.webp"
+  },
+  "/assets/catalog/rubinlabw.png": {
+    "preview": "/images/ayana-webp/rubinlabw-preview-ceda081c26a2.webp",
+    "detail": "/images/ayana-webp/rubinlabw-detail-a890ce2f40fa.webp"
+  },
+  "/assets/catalog/sapphiredefault.PNG": {
+    "preview": "/images/ayana-webp/sapphiredefault-preview-7ae0280ba3fe.webp",
+    "detail": "/images/ayana-webp/sapphiredefault-detail-962482a48120.webp"
+  },
+  "/assets/catalog/sapphirefull.PNG": {
+    "preview": "/images/ayana-webp/sapphirefull-preview-d698497ac3f4.webp",
+    "detail": "/images/ayana-webp/sapphirefull-detail-277e1495a326.webp"
+  },
+  "/assets/catalog/sapphiregreen.png": {
+    "preview": "/images/ayana-webp/sapphiregreen-preview-58176268d2e3.webp",
+    "detail": "/images/ayana-webp/sapphiregreen-detail-64c78fe50f92.webp"
+  },
+  "/assets/catalog/senssapphire.PNG": {
+    "preview": "/images/ayana-webp/senssapphire-preview-1f39246680b3.webp",
+    "detail": "/images/ayana-webp/senssapphire-detail-27ea6456183a.webp"
+  },
+  "/assets/catalog/topasheart.png": {
+    "preview": "/images/ayana-webp/topasheart-preview-6b667ce8eb17.webp",
+    "detail": "/images/ayana-webp/topasheart-detail-5b4354db3418.webp"
+  },
+  "/assets/catalog/turmaline.PNG": {
+    "preview": "/images/ayana-webp/turmaline-preview-a9543a5b9137.webp",
+    "detail": "/images/ayana-webp/turmaline-detail-48b9c95f809f.webp"
+  },
+  "/assets/catalog/turmalineoval.png": {
+    "preview": "/images/ayana-webp/turmalineoval-preview-2c911c28e8a1.webp",
+    "detail": "/images/ayana-webp/turmalineoval-detail-45404f886714.webp"
+  },
+  "/assets/catalog/velicolepie.png": {
+    "preview": "/images/ayana-webp/velicolepie-preview-dd137e6293b6.webp",
+    "detail": "/images/ayana-webp/velicolepie-detail-f7aeabaa01d3.webp"
+  }
+}

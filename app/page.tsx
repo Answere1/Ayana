@@ -72,9 +72,9 @@ export default function HomePage() {
         <div className="popular-grid">
           {popularProducts.map((product) => (
             <article
-              className={`popular-card popular-card--${product.id}`}
+              className={`popular-card popular-card--${product.imageClass}`}
               key={product.id}>
-              <a href="/catalog" className="popular-product-link">
+              <a href={product.href} className="popular-product-link">
                 <div className="popular-image">
                   <Image
                     src={product.image}

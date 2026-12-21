@@ -1,0 +1,35 @@
+[
+  {
+    "id": "tennis-bracelet",
+    "slug": "tennis-bracelet",
+    "name": "Теннисный браслет",
+    "category": "bracelets",
+    "collection": null,
+    "price": 2000000,
+    "oldPrice": null,
+    "metal": {
+      "type": "white-gold",
+      "purity": 750,
+      "weight": null
+    },
+    "stones": [
+      {
+        "type": "diamond",
+        "carat": 3,
+        "origin": "natural",
+        "quantity": null,
+        "cut": null,
+        "color": null,
+        "clarity": null
+      }
+    ],
+    "images": [],
+    "description": "Теннисный браслет. Природные бриллианты 3 карата, белое золото 750 пробы.",
+    "sizes": [],
+    "featured": false,
+    "featuredOrder": null,
+    "isNew": false,
+    "published": false,
+    "rank": 21
+  }
+]
