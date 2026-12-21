@@ -40,7 +40,7 @@ input:focus-visible {
   --lightningcss-light: initial;
   --lightningcss-dark: ;
   color-scheme: light;
-  --background: #f7f5f1;
+  --background: #ffffff;
   --foreground: #211e1b;
   --radius: 0;
 }
@@ -71,7 +71,7 @@ input::file-selector-button {
 
 body {
   color: #211e1b;
-  background: #f7f5f1;
+  background: #ffffff;
   margin: 0;
 }
 

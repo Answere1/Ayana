@@ -1,0 +1,45 @@
+.favorite,
+.list button {
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin: 0 -3px 0 0;
+}
+.favorite:hover,
+.favorite[aria-pressed="true"],
+.list button {
+  color: #795717;
+}
+.list {
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+}
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #ded8d0;
+}
+.list a {
+  padding-block: 18px;
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.catalog {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.list a:hover,
+.catalog:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

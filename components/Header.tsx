@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { SearchItem } from "@/types/product";
 import { matches, productUrl } from "@/lib/catalog";
 import { Dialog } from "./Dialog";
+import { FavoriteList, Heart, useFavorites } from "./ProductFavorites";
 import { Icon } from "./Icons";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +16,8 @@ const navigation = [
 ];
 
 export function Header({ items }: { items: SearchItem[] }) {
+  const ids = useFavorites();
+  const favorites = items.filter((item) => ids.includes(item.id));
   const [menuOpen, setMenuOpen] = useState(false);
   const [panel, setPanel] = useState<"search" | "bag" | null>(null);
   const [query, setQuery] = useState("");
@@ -75,11 +78,11 @@ export function Header({ items }: { items: SearchItem[] }) {
           <button
             type="button"
             className="icon-button bag-button"
-            aria-label="Shopping bag, 0 items"
+            aria-label={`Избранное, изделий — ${favorites.length}`}
             onClick={() => setPanel("bag")}
           >
-            <Icon name="bag" />
-            <span>(0)</span>
+            <Heart filled={favorites.length > 0} />
+            <span>({favorites.length})</span>
           </button>
         </div>
       </header>
@@ -129,12 +132,7 @@ export function Header({ items }: { items: SearchItem[] }) {
             </div>
           </>
         ) : (
-          <>
-            <p>Ваш список избранного пуст.</p>
-            <a className="text-link" href="/catalog/" onClick={() => setPanel(null)}>
-              <Icon name="arrow" />
-            </a>
-          </>
+          <FavoriteList items={favorites} onClose={() => setPanel(null)} />
         )}
       </Dialog>
     </>

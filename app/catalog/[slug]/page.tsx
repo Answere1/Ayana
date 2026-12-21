@@ -15,6 +15,9 @@ import {
 } from "@/data/catalog";
 import contacts from "@/data/contacts.json";
 import { money, productUrl } from "@/lib/catalog";
+import { FavoriteButton } from "@/components/ProductFavorites";
+import Gallery from "./Gallery";
+import type { Product } from "@/types/product";
 import styles from "./product.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,6 +49,37 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   };
 }
 
+function specifications(product: Product) {
+  const rows: [string, string][] = [];
+  const add = (label: string, value: string | null | undefined) => {
+    if (value?.trim()) rows.push([label, value]);
+  };
+  const { metal, sizes, stones } = product;
+  add("Металл", metalName(product));
+  if (metal.purity != null) add("Проба", String(metal.purity));
+  if (metal.weight != null) add("Вес изделия", metal.weight.toLocaleString("ru-RU") + " г");
+  for (const [index, stone] of stones.entries()) {
+    const origin = stoneOrigin(stone);
+    const title = stoneName(stone);
+    const fullName = origin ? origin + " " + title.toLocaleLowerCase("ru-RU") : title;
+    const parts = [
+      fullName,
+      stone.quantity != null ? stone.quantity + " шт." : null,
+      carats(stone),
+    ];
+    add(
+      stones.length > 1 ? "Вставка " + (index + 1) : "Вставка",
+      parts.filter(Boolean).join(" · "),
+    );
+    add("Огранка", stone.cut);
+    add("Цвет", stone.color);
+    add("Чистота", stone.clarity);
+  }
+  add("Размеры", sizes.map((n) => n.toLocaleString("ru-RU")).join(" · "));
+  add("Коллекция", collectionName(product));
+  return rows;
+}
+
 export default async function ProductPage(props: Props) {
   const p = await resolveProduct(props);
   const url = "https://ayana.kz" + productUrl(p.slug);
@@ -66,107 +100,105 @@ export default async function ProductPage(props: Props) {
     })
     .slice(0, 3);
 
+  const rows = specifications(p);
+  const photos = p.images.map((source) => ({
+    source,
+    detail: productImage(source, "detail"),
+    preview: productImage(source, "preview"),
+  }));
+
   return (
     <main className={styles.page}>
-      <nav aria-label="Хлебные крошки" className={styles.trail}>
-        <Link href="/">Главная</Link> / <Link href="/catalog/">Каталог</Link> / {categoryName(p)}
-      </nav>
-      <article className={styles.layout}>
-        <div className={styles.photos}>
-          {p.images.map((src, i) => (
-            <a
-              key={src}
-              href={productImage(src, "detail")}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Увеличить фото ${i + 1}`}
+      <div className={styles.inner}>
+        <nav aria-label="Категория" className={styles.trail}>
+          <Link href={`/catalog/?category=${encodeURIComponent(p.category)}`}>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.35"
+              aria-hidden="true"
             >
-              <Image
-                src={productImage(src, "detail")}
-                alt={p.name}
-                width={1100}
-                height={950}
-                loading={i ? "lazy" : "eager"}
-              />
-            </a>
-          ))}
-        </div>
-        <section className={styles.info}>
-          <p className={styles.kicker}>
-            {collectionName(p) || categoryName(p)}
-            {p.isNew && " · Новинка"}
-          </p>
-          <h1>{p.name}</h1>
-          <p className={styles.price}>
-            {money(p.price)} {p.oldPrice && <del>{money(p.oldPrice)}</del>}
-          </p>
-          <a className={styles.contact} target="_blank" rel="noopener noreferrer" href={whatsapp}>
-            {p.price === null ? "Узнать цену в WhatsApp" : "Уточнить наличие в WhatsApp"}
-          </a>
-          <p className={styles.copy}>{p.description}</p>
-          <dl className={styles.specs}>
-            <div>
-              <dt>Металл</dt>
-              <dd>
-                {metalName(p)}
-                {p.metal.purity && `, ${p.metal.purity} проба`}
-              </dd>
-            </div>
-            {p.metal.weight && (
-              <div>
-                <dt>Вес изделия</dt>
-                <dd>{p.metal.weight.toLocaleString("ru-RU")} г</dd>
-              </div>
-            )}
-            {p.stones.map((stone, i) => (
-              <div key={i}>
-                <dt>Вставка {p.stones.length > 1 ? i + 1 : ""}</dt>
-                <dd>
-                  {[
-                    stoneName(stone),
-                    stoneOrigin(stone)?.toLowerCase(),
-                    carats(stone),
-                    stone.quantity && stone.quantity + " шт.",
-                    stone.cut,
-                    stone.color,
-                    stone.clarity,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </dd>
-              </div>
-            ))}
-            {p.sizes.length > 0 && (
-              <div>
-                <dt>Размеры</dt>
-                <dd>{p.sizes.map((s) => s.toLocaleString("ru-RU")).join(" · ")}</dd>
-              </div>
-            )}
-          </dl>
-          <Link href="/catalog/" className={styles.back}>
-            ← Вернуться в каталог
+              <path d="M10 3.5 5.5 8l4.5 4.5" />
+            </svg>
+            {categoryName(p)}
           </Link>
-        </section>
-      </article>
-      {related.length > 0 && (
-        <section className={styles.more}>
-          <h2>Похожие украшения</h2>
-          <div>
-            {related.map((item) => (
-              <Link key={item.id} href={productUrl(item.slug)} prefetch={false}>
-                <Image
-                  width={450}
-                  height={360}
-                  src={productImage(item.images[0], "preview")}
-                  alt={item.name}
-                />
-                <h3>{item.name}</h3>
-                <p>{money(item.price)}</p>
-              </Link>
-            ))}
+        </nav>
+        <article className={styles.layout}>
+          <Gallery key={p.slug} name={p.name} photos={photos} />
+          <div className={styles.info}>
+            {p.isNew && <p className={styles.badge}>Новинка</p>}
+            <div className={styles.title}>
+              <h1>{p.name}</h1>
+              <FavoriteButton id={p.id} />
+            </div>
+            <p className={styles.price}>
+              {money(p.price)}
+              {p.oldPrice != null && p.price != null && p.oldPrice > p.price && (
+                <del>{money(p.oldPrice)}</del>
+              )}
+            </p>
+            <a className={styles.contact} href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.5"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M3 4h18v13H8l-5 4V4ZM7 8h10M7 11h10M7 14h6" />
+              </svg>
+              {p.price == null ? "Узнать цену в WhatsApp" : "Написать в WhatsApp"}
+            </a>
+            {p.description.trim() && (
+              <section className={styles.description}>
+                <h2>Описание изделия</h2>
+                <p>{p.description}</p>
+              </section>
+            )}
+            {rows.length > 0 && (
+              <section className={styles.details}>
+                <h2>Характеристики</h2>
+                <dl>
+                  {rows.map(([label, value], i) => (
+                    <div key={i}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
           </div>
-        </section>
-      )}
+        </article>
+        {related.length > 0 && (
+          <section className={styles.more}>
+            <h2>Похожие украшения</h2>
+            <div className={styles.related}>
+              {related.map((item) => (
+                <Link key={item.id} href={productUrl(item.slug)} prefetch={false}>
+                  <div className={styles.preview} data-photo={item.images[0]}>
+                    <Image
+                      width={560}
+                      height={560}
+                      src={productImage(item.images[0], "preview")}
+                      alt=""
+                    />
+                  </div>
+                  <h3>{item.name}</h3>
+                  <p>{money(item.price)}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </main>
   );
 }

@@ -3,8 +3,9 @@
 import { productImage } from "@/lib/product-images";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { Dialog } from "@/components/Dialog";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import categories from "@/data/categories.json";
 import type { CatalogCard } from "@/types/product";
 import { comparePrices, matches, money, productUrl } from "@/lib/catalog";
 
@@ -24,21 +25,54 @@ function resultLabel(count: number) {
         : "изделий";
 }
 
-export default function CatalogClient({ products }: { products: CatalogCard[] }) {
+type CatalogProps = { products: CatalogCard[] };
+
+export default function CatalogClient({ products }: CatalogProps) {
+  return (
+    <Suspense fallback={<CatalogGrid products={products} initialCategories={[]} />}>
+      <CatalogFromUrl products={products} />
+    </Suspense>
+  );
+}
+
+function CatalogFromUrl({ products }: CatalogProps) {
+  const params = useSearchParams();
+  const codes = params.getAll("category");
+  const selectedNames = Object.entries(categories)
+    .filter(
+      ([code, label]) => codes.includes(code) && products.some((item) => item.category === label),
+    )
+    .map(([, label]) => label);
+  return <CatalogGrid products={products} initialCategories={selectedNames} />;
+}
+
+function writeCategories(names: string[]) {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("category");
+  for (const [code, name] of Object.entries(categories)) {
+    if (names.includes(name)) url.searchParams.append("category", code);
+  }
+  window.history.replaceState(null, "", url);
+}
+
+function CatalogGrid({
+  products,
+  initialCategories,
+}: CatalogProps & { initialCategories: string[] }) {
   const ceiling = Math.max(0, ...products.map((p) => p.price ?? 0));
   const groups = [
     { key: "category", title: "Категория", values: [...new Set(products.map((p) => p.category))] },
     { key: "metal", title: "Металл", values: [...new Set(products.map((p) => p.metal))] },
     { key: "stone", title: "Вставка", values: [...new Set(products.flatMap((p) => p.stone))] },
   ] as const;
-  const [filters, setFilters] = useState<Filters>(emptyFilters);
+  const [otherFilters, setFilters] = useState<Filters>(emptyFilters);
+  const filters: Filters = { ...otherFilters, category: initialCategories };
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sort, setSort] = useState("popular");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [query, setQuery] = useState("");
   const [mobileFilters, setMobileFilters] = useState(false);
-  const [selected, setSelected] = useState<CatalogCard | null>(null);
   const minimum = minPrice === "" ? 0 : Number(minPrice);
   const maximum = maxPrice === "" ? ceiling : Number(maxPrice);
   const priceFilter = minPrice !== "" || maxPrice !== "";
@@ -69,6 +103,14 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
   const activeCount =
     Object.values(filters).flat().length + Number(minPrice !== "") + Number(maxPrice !== "");
   function toggle(key: FilterKey, value: string) {
+    if (key === "category") {
+      writeCategories(
+        initialCategories.includes(value)
+          ? initialCategories.filter((name) => name !== value)
+          : [...initialCategories, value],
+      );
+      return;
+    }
     setFilters((previous) => ({
       ...previous,
       [key]: previous[key].includes(value)
@@ -77,6 +119,7 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
     }));
   }
   function reset() {
+    writeCategories([]);
     setFilters(emptyFilters);
     setMinPrice("");
     setMaxPrice("");
@@ -287,12 +330,10 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
             <div className={`catalog-products${view === "list" ? " catalog-products-list" : ""}`}>
               {results.map((product, index) => (
                 <article className={`catalog-card catalog-card--${product.id}`} key={product.id}>
-                  <button
-                    type="button"
+                  <Link
+                    href={productUrl(product.slug)}
                     className="catalog-product-button"
-                    onClick={() => setSelected(product)}
                     aria-label={`Подробнее: ${product.name}`}
-                    aria-haspopup="dialog"
                   >
                     <div className="catalog-product-image">
                       <Image
@@ -310,7 +351,7 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
                         {product.metal}, {product.stone.join(", ").toLocaleLowerCase("ru-RU")}
                       </p>
                     </div>
-                  </button>
+                  </Link>
                 </article>
               ))}
             </div>
@@ -326,46 +367,6 @@ export default function CatalogClient({ products }: { products: CatalogCard[] })
           </section>
         </div>
       </main>
-      <Dialog
-        open={selected !== null}
-        title={selected?.name ?? "Украшение"}
-        onClose={() => setSelected(null)}
-      >
-        {selected && (
-          <div className="catalog-modal-content">
-            <Image
-              src={productImage(selected.image, "detail")}
-              alt={selected.name}
-              width={600}
-              height={480}
-              className="catalog-modal-image"
-            />
-            <p className="catalog-modal-price">{money(selected.price)}</p>
-            <dl className="catalog-specs">
-              <div>
-                <dt>Категория</dt>
-                <dd>{selected.category}</dd>
-              </div>
-              <div>
-                <dt>Металл</dt>
-                <dd>{selected.metal}</dd>
-              </div>
-              <div>
-                <dt>Вставка</dt>
-                <dd>{selected.stone.join(", ")}</dd>
-              </div>
-            </dl>
-            <p>{selected.description}</p>
-            <Link
-              className="catalog-contact"
-              href={productUrl(selected.slug)}
-              onClick={() => setSelected(null)}
-            >
-              Открыть страницу изделия
-            </Link>
-          </div>
-        )}
-      </Dialog>
     </>
   );
 }
