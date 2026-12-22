@@ -1,0 +1,87 @@
+.root {
+  position: relative;
+  margin-left: 12px;
+  color: #201e1b;
+}
+.root .trigger {
+  width: auto;
+  min-height: 44px;
+  gap: 8px;
+  font-size: 14px;
+}
+.root .trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.root .trigger:is(:hover, [aria-expanded="true"]) {
+  color: #765822;
+}
+.panel {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 10;
+  width: min(226px, 92vw);
+  max-height: min(65dvh, 320px);
+  overflow: auto;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e9e6e1;
+  border-radius: 6px;
+  box-shadow: 0 6px 22px #2d241612;
+}
+.root .panel button {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 13px;
+  justify-content: space-between;
+  color: inherit;
+  border-radius: 3px;
+  font-weight: 400;
+  font-size: 14px;
+  text-align: left;
+}
+.root .panel button:hover {
+  background: #f8f7f5;
+}
+.root .panel button[aria-pressed="true"] {
+  color: #705323;
+  background: #f5f1e9;
+  font-weight: 500;
+}
+.root .panel button:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  .root {
+    margin-left: 6px;
+  }
+  .root .trigger {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .root .panel button {
+    min-height: 44px;
+  }
+}
+.root button.trigger:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 480px) {
+  .root .trigger span {
+    display: none;
+  }
+  .root .trigger::before {
+    content: "Сортировка";
+  }
+}
+@media (max-width: 360px) {
+  .root {
+    margin-left: 0;
+  }
+  .root .trigger {
+    font-size: 12px;
+    gap: 3px;
+  }
+}

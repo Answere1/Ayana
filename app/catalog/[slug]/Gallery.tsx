@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import styles from "./product.module.css";
@@ -10,16 +11,76 @@ export default function Gallery({ photos, name }: { photos: Photo[]; name: strin
   const [index, setIndex] = useState(0);
   const [magnified, setMagnified] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const current = photos[index] ?? photos[0];
   return (
     <div className={styles.gallery}>
+      <Link
+        href="/catalog/"
+        className={styles.mobileBack}
+        aria-label="Назад в каталог"
+        onNavigate={(event) => {
+          const nav = (
+            window as Window & {
+              navigation?: {
+                currentEntry: { index: number } | null;
+                entries(): { url: string | null }[];
+              };
+            }
+          ).navigation;
+          const previous = nav?.currentEntry
+            ? nav.entries()[nav.currentEntry.index - 1]?.url
+            : null;
+          if (previous && new URL(previous).pathname.replace(/\/$/, "") === "/catalog") {
+            event.preventDefault();
+            window.history.back();
+          }
+        }}
+      >
+        <svg
+          width="30"
+          height="30"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4m6-6-6 6 6 6" />
+        </svg>
+      </Link>
       <button
         type="button"
         className={styles.frame}
         data-photo={current.source}
         aria-label={`Увеличить фото — ${name}`}
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        onTouchStart={({ touches }) => {
+          swiped.current = false;
+          start.current =
+            photos.length > 1 && touches.length === 1
+              ? { x: touches[0].clientX, y: touches[0].clientY }
+              : null;
+        }}
+        onTouchCancel={() => {
+          start.current = null;
+        }}
+        onTouchEnd={({ changedTouches }) => {
+          if (!start.current) return;
+          const dx = changedTouches[0].clientX - start.current.x;
+          const dy = changedTouches[0].clientY - start.current.y;
+          start.current = null;
+          if (Math.abs(dx) < 36 || Math.abs(dx) <= Math.abs(dy)) return;
+          swiped.current = true;
+          setIndex((i) => (i + (dx < 0 ? 1 : -1) + photos.length) % photos.length);
+        }}
+        onClick={(event) => {
+          if (!swiped.current || event.detail === 0) dialog.current?.showModal();
+          swiped.current = false;
+        }}
       >
         <Image
           src={current.detail}

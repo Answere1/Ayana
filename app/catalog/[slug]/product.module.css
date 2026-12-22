@@ -373,3 +373,140 @@ body:has(.zoom[open]) {
     margin-bottom: 18px;
   }
 }
+
+/* AYANA — галерея только на странице изделия */
+.mobileBack {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body:has(.page) :global(.announcement),
+  body:has(.page) :global(.site-header),
+  body:has(.page) :global(.mobile-menu),
+  .trail {
+    display: none;
+  }
+
+  .page {
+    position: relative;
+  }
+
+  .mobileBack,
+  .page .title > button {
+    position: absolute;
+    z-index: 2;
+    top: max(0px, env(safe-area-inset-top));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 88%);
+  }
+
+  .mobileBack {
+    left: max(6px, env(safe-area-inset-left));
+  }
+
+  .page .title > button {
+    right: max(6px, env(safe-area-inset-right));
+  }
+
+  .gallery {
+    margin-inline: -5vw;
+  }
+
+  .gallery .frame {
+    aspect-ratio: 4 / 5;
+    max-height: 78svh;
+    border-radius: 0;
+    background: white;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .gallery .frame::before {
+    content: none;
+  }
+
+  .gallery .frame img {
+    object-fit: contain;
+    filter: none;
+    transform: translate(var(--mx, 0%), var(--my, 0%)) scale(var(--ms, 1));
+  }
+
+  .gallery .thumbs {
+    justify-content: safe center;
+    gap: 0;
+    padding: 0;
+  }
+
+  .gallery .thumbs button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .gallery .thumbs img {
+    display: none;
+  }
+
+  .gallery .thumbs button::after {
+    content: "";
+    width: 8px;
+    height: 3px;
+    border-radius: 4px;
+    background: #d7d6d4;
+  }
+
+  .gallery .thumbs button[aria-pressed="true"]::after {
+    width: 14px;
+    background: #211e1b;
+  }
+}
+
+/* Компенсируем прозрачные поля у отдельных фото в каталоге. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .gallery [data-photo$="/turmaline.PNG"] {
+    --ms: 1.76;
+    --my: 10%;
+  }
+
+  .gallery [data-photo$="/love.PNG"] {
+    --ms: 1.1;
+    --mx: -2.4%;
+    --my: -2.5%;
+  }
+
+  .gallery [data-photo$="/cuchon1.png"] {
+    --ms: 1.46;
+    --mx: -1.5%;
+    --my: -1%;
+  }
+
+  .gallery [data-photo$="/senssapphire.PNG"] {
+    --ms: 1.4;
+    --my: 1%;
+  }
+
+  .gallery [data-photo$="/sapphirefull.PNG"],
+  .gallery [data-photo$="/emerald.PNG"],
+  .gallery [data-photo$="/oceanheart.PNG"] {
+    --ms: 1.1;
+    --my: 2%;
+  }
+
+  .gallery [data-photo$="/velicolepie.png"],
+  .gallery [data-photo$="/eternity.png"],
+  .gallery [data-photo$="/rubinlabw.png"] {
+    --ms: 1.22;
+  }
+
+  .gallery [data-photo$="/turmalineoval.png"] {
+    --ms: 1.32;
+  }
+}

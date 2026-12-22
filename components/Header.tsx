@@ -11,7 +11,7 @@ import Link from "next/link";
 
 const navigation = [
   { id: "collections", href: "/", label: "Главная" },
-  { id: "pieces", href: "/catalog", label: "Украшения" },
+  { id: "pieces", href: "/catalog", label: "Каталог" },
   { id: "about", href: "/about", label: "О нас" },
 ];
 
