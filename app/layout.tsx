@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { searchItems } from "@/data/catalog";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import "./globals.css";
 
 const inter = localFont({
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header items={searchItems} />
         {children}
         <Footer />
+        <MobileBottomNav />
       </body>
     </html>
   );

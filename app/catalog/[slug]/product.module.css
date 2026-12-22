@@ -219,7 +219,7 @@ body:has(.zoom[open]) {
   min-height: 46px;
   border-radius: 4px;
   padding: 12px 8px;
-  background: var(--gold);
+  background: #30241e;
   color: white;
   text-align: center;
   font-size: 16px;
@@ -227,7 +227,7 @@ body:has(.zoom[open]) {
   transition: background 0.2s;
 }
 .contact:hover {
-  background: #604315;
+  background: #414039;
 }
 .info h2 {
   font-size: 16px;

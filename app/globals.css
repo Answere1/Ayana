@@ -108,6 +108,27 @@ a {
   position: relative;
 }
 
+
+@media (min-width: 761px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 6.2%;
+    box-sizing: border-box;
+
+    background: #fff;
+  }
+
+  html {
+    scroll-padding-top: 88px;
+  }
+}
+
 .desktop-nav,
 .header-actions {
   align-items: center;
@@ -706,10 +727,7 @@ a {
   }
 
   .site-footer {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 28px;
-    padding: 42px 7% 25px;
+    display: none;
   }
 
   .footer-mark,
@@ -972,16 +990,29 @@ a {
   }
 
   .popular-heading h2 {
-    font-size: clamp(24px, 6vw, 34px);
+    font-size: clamp(18px, 5vw, 28px);
   }
 
   .popular-view-all {
-    font-size: 10px;
+    display: none;
   }
 
   .popular-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .popular-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .popular-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   .popular-info h3 {

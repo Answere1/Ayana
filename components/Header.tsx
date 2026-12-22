@@ -129,7 +129,7 @@ export function Header({ items }: { items: SearchItem[] }) {
               ) : (
                 <p>Не найдено</p>
               )}
-            </div>
+              </div> 
           </>
         ) : (
           <FavoriteList items={favorites} onClose={() => setPanel(null)} />

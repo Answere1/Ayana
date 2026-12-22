@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { products } from "@/data/products";
+import { PopularSlider } from "@/components/MobileBottomNav";
 
 const popularProducts = products.slice(0, 3);
 
@@ -29,7 +30,7 @@ export default function HomePage() {
           </a>
         </div>
         <div className="hero-caption">
-          ОСЕННЯЯ КОЛЛЕКЦИЯ <span>01 / 04</span>
+          ЗИМНЯЯ КОЛЛЕКЦИЯ <span>01 / 04</span>
         </div>
         <a className="scroll-cue" href="#pieces" aria-label="Scroll to discover">
           <svg
@@ -62,7 +63,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="popular-grid">
+        <PopularSlider>
           {popularProducts.map((product) => (
             <article
               className={`popular-card popular-card--${product.imageClass}`}
@@ -86,7 +87,7 @@ export default function HomePage() {
               </a>
             </article>
           ))}
-        </div>
+        </PopularSlider>
       </section>
 
       <section className="atelier" id="story">

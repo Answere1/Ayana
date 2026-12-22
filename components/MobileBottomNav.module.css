@@ -1,0 +1,141 @@
+.space {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .space {
+    --nav-height: calc(64px + env(safe-area-inset-bottom, 0px));
+    display: block;
+    height: var(--nav-height);
+    flex-shrink: 0;
+  }
+
+  html:has(.space) {
+    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: var(--nav-height);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
+    background: #fff;
+    border-top: 1px solid #e9e6e0;
+  }
+
+  .bar a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #514e49;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 450;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .bar a[aria-current] {
+    color: #79591e;
+    font-weight: 550;
+  }
+
+  .bar a[aria-current]::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    width: 32px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .bar a:active {
+    background: #f8f6f2;
+  }
+
+  .bar a:focus-visible {
+    outline-offset: -3px;
+  }
+
+  body:has(dialog[open]) .bar,
+  :global(.mobile-menu:not([hidden])) ~ .space .bar {
+    visibility: hidden;
+  }
+}
+
+/* Стрелки мобильной ленты «Популярные украшения» */
+.arrow {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .slider {
+    position: relative;
+    container-type: inline-size;
+  }
+
+  .slider > :global(.popular-grid) {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .slider > :global(.popular-grid)::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slider :global(.popular-card) {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .slider :global(.popular-product-link):focus-visible {
+    outline-offset: -2px;
+  }
+
+  .arrow {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    /* Центр фотографии с пропорциями 335 / 278. */
+    top: calc(50cqw * 278 / 335);
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffffff0 0 53%, transparent 56%);
+    color: #211e1b;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .arrow:first-of-type {
+    left: -12px;
+  }
+
+  .arrow:last-of-type {
+    right: -12px;
+  }
+
+  .arrow:active {
+    color: #79591e;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .slider > :global(.popular-grid) {
+    scroll-behavior: smooth;
+  }
+}
