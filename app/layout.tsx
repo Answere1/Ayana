@@ -1,3 +1,5 @@
+import { origin } from "@/lib/seo";
+import { Analytics } from "@/components/Analytics";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
@@ -17,9 +19,28 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "AYANA — Ювелирный магазин",
-  description: "Казахстанский бренд арабского производства.",
+  title: "AYANA — Ювелирные украшения",
+  metadataBase: origin ? new URL(origin) : undefined,
+  robots: origin
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large" },
+      }
+    : { index: false, follow: false },
+  verification: origin
+    ? {
+        google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
+        yandex: process.env.YANDEX_VERIFICATION?.trim() || undefined,
+      }
+    : undefined,
 };
+
+function identifier(name: string, value: string | undefined, pattern: RegExp) {
+  const id = value?.trim() || "";
+  if (id && !pattern.test(id)) throw new Error("Проверь " + name + " в .env.production");
+  return id;
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -30,6 +51,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {children}
         <Footer />
         <MobileBottomNav />
+        <Analytics
+          origin={origin}
+          ga={identifier("GA4_ID", process.env.GA4_ID, /^G-[A-Z0-9]{5,20}$/)}
+          clarity={identifier("CLARITY_ID", process.env.CLARITY_ID, /^[a-z0-9]{5,30}$/i)}
+        />
       </body>
     </html>
   );

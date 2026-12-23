@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Children, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { Children, useRef, type ReactNode } from "react";
 import styles from "./MobileBottomNav.module.css";
 
 const links = [
@@ -30,7 +30,7 @@ const links = [
   {
     id: "contacts",
     label: "Контакты",
-    href: "/about/#contacts",
+    href: "/contacts/",
     icon: (
       <path d="M4.8 3h3a1.5 1.5 0 0 1 1.45 1.1l.87 3.26a1.5 1.5 0 0 1-.4 1.45l-1.6 1.6a15.1 15.1 0 0 0 5.47 5.47l1.6-1.6a1.5 1.5 0 0 1 1.45-.4l3.26.87A1.5 1.5 0 0 1 21 16.2v3a1.8 1.8 0 0 1-2 1.8C10.5 20.1 3.9 13.5 3 5a1.8 1.8 0 0 1 1.8-2Z" />
     ),
@@ -38,45 +38,14 @@ const links = [
   {
     id: "about",
     label: "О нас",
-    href: "/about/#top",
+    href: "/about/",
     icon: <path d="M2 9 6.5 4h11L22 9 12 21 2 9Zm0 0h20M12 21 8 9l4-5 4 5-4 12Z" />,
   },
 ];
 
-function watchSection(refresh: () => void) {
-  window.addEventListener("scroll", refresh, { passive: true });
-  window.addEventListener("resize", refresh);
-  return () => {
-    window.removeEventListener("scroll", refresh);
-    window.removeEventListener("resize", refresh);
-  };
-}
-
-function inContacts() {
-  const contacts = document.getElementById("contacts");
-  return !!contacts && contacts.getBoundingClientRect().top < window.innerHeight * 0.4;
-}
-
-const idle = () => () => {};
-const initial = () => false;
-
 export default function MobileBottomNav() {
   const path = usePathname().replace(/\/$/, "") || "/";
-  const about = path === "/about";
-  const contacts = useSyncExternalStore(
-    about ? watchSection : idle,
-    about ? inContacts : initial,
-    initial,
-  );
-  const active = about
-    ? contacts
-      ? "contacts"
-      : "about"
-    : path === "/"
-      ? "home"
-      : path === "/catalog" || path.startsWith("/catalog/")
-        ? "catalog"
-        : null;
+  const active = path === "/" ? "home" : path.split("/")[1];
 
   return (
     <div className={styles.space}>
@@ -87,11 +56,7 @@ export default function MobileBottomNav() {
             href={href}
             prefetch={false}
             aria-current={
-              active === id
-                ? about || path.startsWith("/catalog/")
-                  ? "location"
-                  : "page"
-                : undefined
+              active === id ? (path.startsWith("/catalog/") ? "location" : "page") : undefined
             }
           >
             <svg

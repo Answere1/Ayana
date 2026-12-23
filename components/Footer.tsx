@@ -16,10 +16,10 @@ export function Footer() {
         />
       </a>
       <div className="footer-links">
+        <a href="/">Главная</a>
         <a href="/catalog">Украшения</a>
-        <a href="/about">Наше ателье</a>
         <a href="/about">Контакты</a>
-        <a href="/about">Уход и сервис</a>
+        <a href="/contacts">О нас</a>
       </div>
       <p>© 2026 AYANA · DUBAI</p>
     </footer>

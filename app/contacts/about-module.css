@@ -1,0 +1,198 @@
+.ayana-about-page {
+  width: min(860px, 100% - 48px);
+  min-height: calc(100svh - 100px);
+  margin: 0 auto;
+  padding: 44px 0 80px;
+  color: #211e1b;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.ayana-about-page h1 {
+  margin: 0 0 42px;
+  text-align: center;
+  font-size: clamp(32px, 4vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.ayana-about-intro {
+  display: grid;
+  gap: 17px;
+}
+.ayana-about-intro p:last-child {
+  color: #615e5b;
+}
+.ayana-about-page address {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+  font-style: normal;
+  scroll-margin-top: 24px;
+}
+.ayana-about-page address p + p {
+  margin-top: 4px;
+}
+.ayana-about-page address a:hover,
+.ayana-about-links summary,
+.ayana-about-links a,
+.ayana-about-privacy-link,
+.ayana-about-action a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ayana-about-page a:hover,
+.ayana-about-links summary:hover,
+.ayana-about-privacy-link:hover {
+  color: #79591e;
+}
+.ayana-about-links {
+  margin-top: 38px;
+}
+.ayana-about-links summary,
+.ayana-about-privacy-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  list-style: none;
+}
+.ayana-about-links summary::-webkit-details-marker,
+.ayana-about-privacy-link span {
+  display: none;
+}
+.ayana-about-links details[open] summary::after {
+  content: " −";
+}
+.ayana-about-links details p {
+  margin: 8px 0 16px;
+  max-width: 72ch;
+}
+.ayana-about-action {
+  text-align: center;
+  margin-top: 54px;
+}
+.ayana-about-action a {
+  display: inline-block;
+  padding: 8px 0;
+}
+@media (max-width: 760px) {
+  .ayana-about-page {
+    min-height: calc(100svh - 148px - env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 40px);
+    padding: 26px 0 36px;
+  }
+  .ayana-about-page h1 {
+    margin-bottom: 28px;
+  }
+  .ayana-about-links,
+  .ayana-about-action {
+    margin-top: 24px;
+  }
+  .ayana-about-links summary,
+  .ayana-about-privacy-link {
+    padding: 10px 0;
+  }
+  .ayana-about-page address a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+dialog.store-document-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(960px, calc(100% - 32px));
+  max-width: none;
+  max-height: 85dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: #202020;
+  overflow: hidden;
+}
+
+.store-document-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.store-document-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 85dvh;
+}
+
+.store-document-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px clamp(20px, 4vw, 48px) 16px;
+}
+
+.store-document-heading h2 {
+  margin: 0;
+  font: inherit;
+  font-size: clamp(20px, 3vw, 28px);
+  line-height: 1.25;
+}
+
+.store-document-close {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.store-document-text {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 clamp(20px, 4vw, 48px) 32px;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.store-document-text p {
+  margin: 0 0 12px;
+}
+
+.store-document-text h3 {
+  margin: 28px 0 10px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+body:has(.store-document-dialog[open]) {
+  overflow: hidden;
+}
+.store-document-heading h2 {
+  overflow-wrap: anywhere;
+}
+.store-document-text h3:first-child {
+  margin-top: 4px;
+}
+@media (max-width: 390px) {
+  .store-document-heading {
+    gap: 4px;
+    padding: 16px 12px;
+  }
+  .store-document-heading h2 {
+    font-size: 17px;
+  }
+}

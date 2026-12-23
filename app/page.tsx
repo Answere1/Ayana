@@ -1,17 +1,32 @@
+import { pageMeta, structured, brand, brandId, origin } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
 import { products } from "@/data/products";
 import { PopularSlider } from "@/components/MobileBottomNav";
 
+export const metadata = pageMeta(
+  "/",
+  "AYANA — ювелирные украшения в Астане",
+  "Кольца и серьги из золота с бриллиантами и цветными камнями. Посмотрите коллекцию AYANA, сравните цены и договоритесь о встрече в Астане.",
+);
+
 const popularProducts = products.slice(0, 3);
 
 export default function HomePage() {
   return (
     <main>
+      {structured(brand(), {
+        "@type": "WebSite",
+        "@id": origin + "/#website",
+        name: "AYANA",
+        url: origin + "/",
+        inLanguage: "ru-KZ",
+        publisher: { "@id": brandId },
+      })}
       <section className="hero" aria-labelledby="hero-title">
         <Image
-          alt="A portrait adorned with a brilliant diamond necklace"
+          alt="Украшения AYANA на модели"
           className="hero-image"
           src="/assets/model1.jpg"
           fill
@@ -25,7 +40,7 @@ export default function HomePage() {
             Наследие
             <br />в каждом <em>аспекте.</em>
           </h1>
-          <a className="light-link" href="/catalog">
+          <a className="light-link" href="/catalog/">
             ОТКРЫТЬ КОЛЛЕКЦИЮ <Icon name="arrow" />
           </a>
         </div>
@@ -58,7 +73,7 @@ export default function HomePage() {
 
         <div className="popular-heading">
           <h2 id="popular-title">Популярные украшения</h2>
-          <Link href="/catalog" className="popular-view-all">
+          <Link href="/catalog/" className="popular-view-all">
             Смотреть все <Icon name="arrow" />
           </Link>
         </div>
@@ -69,14 +84,20 @@ export default function HomePage() {
               className={`popular-card popular-card--${product.imageClass}`}
               key={product.id}
             >
-              <a href={product.href} className="popular-product-link">
+              <a
+                data-list="featured"
+                data-item-id={product.id}
+                data-item-name={product.name}
+                href={product.href}
+                className="popular-product-link"
+              >
                 <div className="popular-image">
                   <Image
                     src={product.image}
                     alt={product.name}
                     width={1000}
                     height={750}
-                    sizes="(max-width: 760px) 43vw, 21vw"
+                    sizes="(max-width: 760px) 88vw, 30vw"
                   />
                 </div>
                 <div className="popular-info">
@@ -104,13 +125,13 @@ export default function HomePage() {
             В самом сердце Дубая наши мастера дарят каждому изделию свою неповторимую, спокойную
             жизнь. Создано, чтобы служить вечно.
           </p>
-          <a href="/about" className="light-link">
+          <a href="/about/" className="light-link">
             НАША МАСТЕРСКАЯ <Icon name="arrow" />
           </a>
         </div>
         <div className="atelier-image">
           <Image
-            alt="Fine gold jewelry crafted with meticulous detail"
+            alt="Ювелирная коллекция AYANA"
             loading="lazy"
             src="/assets/model2.jpg"
             fill
@@ -126,7 +147,7 @@ export default function HomePage() {
           <br />
           лучше <em>увидеть</em> лично.
         </h2>
-        <a href="/about" className="text-link appointment-button">
+        <a href="/contacts/" className="text-link appointment-button">
           КОНТАКТЫ <Icon name="arrow" />
         </a>
       </section>

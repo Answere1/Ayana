@@ -90,11 +90,20 @@ function ProductTile({ item, index }: { item: Item; index: number }) {
   const material = [item.metal, item.purity].filter(Boolean).join(" ");
   return (
     <article className="catalog-card">
-      <Link className="catalog-product-button" href={productUrl(item.slug)} prefetch={false}>
+      <Link
+        className="catalog-product-button"
+        data-list="catalog"
+        data-item-id={item.id}
+        data-item-name={item.name}
+        data-category={item.category}
+        data-price={item.price ?? undefined}
+        href={productUrl(item.slug)}
+        prefetch={false}
+      >
         <div className="catalog-product-image" data-source={item.image}>
           <Image
             src={productImage(item.image, "preview")}
-            alt=""
+            alt={item.name}
             width={600}
             height={600}
             loading={index < 4 ? "eager" : "lazy"}
@@ -319,7 +328,7 @@ export default function CatalogClient({ products }: { products: Item[] }) {
             <SymbolIcon name="filter" />
             Фильтры
           </button>
-          <p role="status" className="catalog-count">
+          <p role="status" className="catalog-count" data-count={results.length}>
             {countLabel(results.length)}
           </p>
           <div className="catalog-actions">
@@ -343,7 +352,7 @@ export default function CatalogClient({ products }: { products: Item[] }) {
         </div>
 
         {searchOpen && (
-          <div className="catalog-search">
+          <div className="catalog-search" data-clarity-mask="true">
             <SymbolIcon name="search" />
             <input
               ref={input}
@@ -366,7 +375,7 @@ export default function CatalogClient({ products }: { products: Item[] }) {
           </div>
         )}
         {tags.length > 0 && (
-          <div className="catalog-tags">
+          <div className="catalog-tags" data-clarity-mask="true">
             {tags.map((t) => (
               <button
                 key={t.id}

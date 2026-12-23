@@ -80,6 +80,7 @@ export function FavoriteButton({ id }: { id: string }) {
     <button
       type="button"
       className={styles.favorite}
+      data-favorite={id}
       aria-pressed={saved}
       aria-label="В избранном"
       title={saved ? "Убрать из избранного" : "Добавить в избранное"}

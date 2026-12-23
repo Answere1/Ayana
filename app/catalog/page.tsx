@@ -1,12 +1,14 @@
+import { pageMeta, structured, breadcrumbs, origin } from "@/lib/seo";
+import { productUrl } from "@/lib/catalog";
 import { cards, products } from "@/data/catalog";
 import CatalogClient from "./CatalogClient";
 import "./module-catalog.css";
 
-export const metadata = {
-  title: "Каталог ювелирных украшений — AYANA",
-  description: "Кольца и серьги AYANA. Подберите украшение по металлу, вставкам и цене.",
-  alternates: { canonical: "https://ayana.kz/catalog/" },
-};
+export const metadata = pageMeta(
+  "/catalog/",
+  "Каталог украшений AYANA — золотые кольца и серьги",
+  "Сравните кольца и серьги AYANA по металлу, камню и цене в тенге. Фотографии, характеристики и консультация в WhatsApp.",
+);
 
 // Первые карточки в режиме «Выбор AYANA». Для порядка строго по rank оставь массив пустым.
 const firstItems: string[] = [
@@ -29,5 +31,27 @@ export default function CatalogPage() {
     return index < 0 ? firstItems.length : index;
   };
   items.sort((a, b) => position(a.id) - position(b.id) || a.rank - b.rank);
-  return <CatalogClient products={items} />;
+  return (
+    <>
+      {structured(
+        {
+          "@type": "CollectionPage",
+          name: "Каталог украшений AYANA",
+          url: origin + "/catalog/",
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: items.length,
+            itemListElement: items.map((item, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: item.name,
+              url: origin + productUrl(item.slug),
+            })),
+          },
+        },
+        breadcrumbs(["Каталог", "/catalog/"]),
+      )}
+      <CatalogClient products={items} />
+    </>
+  );
 }

@@ -1,3 +1,4 @@
+import { pageMeta, absolute, structured, breadcrumbs, brandId } from "@/lib/seo";
 import { productImage } from "@/lib/product-images";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -35,18 +36,20 @@ async function resolveProduct({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const p = await resolveProduct(props);
-  const url = "https://ayana.kz" + productUrl(p.slug);
-  return {
-    title: p.name + " — AYANA",
-    description: p.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: p.name,
-      description: p.description,
-      url,
-      images: ["https://ayana.kz" + productImage(p.images[0], "detail")],
-    },
-  };
+  const metal = [metalName(p), p.metal.purity].filter(Boolean).join(" ");
+  const description = [
+    p.description.trim(),
+    metal + ".",
+    p.price == null ? "Уточните цену в WhatsApp." : "Цена " + money(p.price) + ".",
+    "Консультация AYANA в Астане.",
+  ].join(" ");
+  return pageMeta(
+    productUrl(p.slug),
+    p.name + " — " + metal + " | AYANA",
+    description,
+    productImage(p.images[0], "detail"),
+    p.name,
+  );
 }
 
 function specifications(product: Product) {
@@ -82,10 +85,10 @@ function specifications(product: Product) {
 
 export default async function ProductPage(props: Props) {
   const p = await resolveProduct(props);
-  const url = "https://ayana.kz" + productUrl(p.slug);
+  const url = absolute(productUrl(p.slug));
   const question =
     p.price === null ? "Подскажите цену и наличие." : "Подскажите, есть ли украшение в наличии?";
-  const message = `Здравствуйте! Меня интересует «${p.name}». ${question}\n${url}`;
+  const message = `Здравствуйте! Меня интересует «${p.name}». ${question}${url ? "\n" + url : ""}`;
   const whatsapp =
     "https://wa.me/" +
     contacts.whatsappNumber.replace(/\D/g, "") +
@@ -108,7 +111,37 @@ export default async function ProductPage(props: Props) {
   }));
 
   return (
-    <main className={styles.page}>
+    <main
+      className={styles.page}
+      data-product={p.id}
+      data-name={p.name}
+      data-category={categoryName(p)}
+      data-price={p.price ?? undefined}
+    >
+      {structured(
+        {
+          "@type": "Product",
+          name: p.name,
+          url,
+          sku: p.id,
+          category: categoryName(p),
+          description: p.description,
+          image: photos.map((photo) => absolute(photo.detail)),
+          material: [metalName(p), p.metal.purity].filter(Boolean).join(" "),
+          brand: { "@type": "Brand", name: "AYANA" },
+          offers:
+            p.price === null
+              ? undefined
+              : {
+                  "@type": "Offer",
+                  url,
+                  price: p.price,
+                  priceCurrency: "KZT",
+                  seller: { "@type": "Organization", "@id": brandId, name: "AYANA" },
+                },
+        },
+        breadcrumbs(["Каталог", "/catalog/"], [p.name, productUrl(p.slug)]),
+      )}
       <div className={styles.inner}>
         <nav aria-label="Категория" className={styles.trail}>
           <Link href={`/catalog/?category=${encodeURIComponent(p.category)}`}>
@@ -182,7 +215,15 @@ export default async function ProductPage(props: Props) {
             <h2>Похожие украшения</h2>
             <div className={styles.related}>
               {related.map((item) => (
-                <Link key={item.id} href={productUrl(item.slug)} prefetch={false}>
+                <Link
+                  key={item.id}
+                  data-list="related"
+                  data-item-id={item.id}
+                  data-item-name={item.name}
+                  data-price={item.price ?? undefined}
+                  href={productUrl(item.slug)}
+                  prefetch={false}
+                >
                   <div className={styles.preview} data-photo={item.images[0]}>
                     <Image
                       width={560}

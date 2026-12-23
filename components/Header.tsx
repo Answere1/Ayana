@@ -109,6 +109,7 @@ export function Header({ items }: { items: SearchItem[] }) {
             <label htmlFor="jewellery-search">Поиск</label>
             <input
               id="jewellery-search"
+              data-clarity-mask="true"
               type="search"
               placeholder="Кольца, ожерелья, серьги…"
               autoComplete="off"
@@ -129,7 +130,7 @@ export function Header({ items }: { items: SearchItem[] }) {
               ) : (
                 <p>Не найдено</p>
               )}
-              </div> 
+            </div>
           </>
         ) : (
           <FavoriteList items={favorites} onClose={() => setPanel(null)} />
