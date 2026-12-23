@@ -18,8 +18,8 @@ export function Footer() {
       <div className="footer-links">
         <a href="/">Главная</a>
         <a href="/catalog">Украшения</a>
-        <a href="/about">Контакты</a>
-        <a href="/contacts">О нас</a>
+        <a href="/contacts/">Контакты</a>
+        <a href="/about/">О нас</a>
       </div>
       <p>© 2026 AYANA · DUBAI</p>
     </footer>

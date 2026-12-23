@@ -12,7 +12,7 @@ import Link from "next/link";
 const navigation = [
   { id: "collections", href: "/", label: "Главная" },
   { id: "pieces", href: "/catalog", label: "Каталог" },
-  { id: "about", href: "/about", label: "О нас" },
+  { id: "about", href: "/contacts", label: "Контакты" },
 ];
 
 export function Header({ items }: { items: SearchItem[] }) {

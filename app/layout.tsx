@@ -44,7 +44,7 @@ function identifier(name: string, value: string | undefined, pattern: RegExp) {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru" className={inter.variable}>
+    <html lang="ru" className={inter.variable} data-scroll-behavior="smooth">
       <body id="top">
         <div className="announcement" />
         <Header items={searchItems} />
