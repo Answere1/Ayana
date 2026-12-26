@@ -43,8 +43,6 @@ export default function AboutPage() {
 
       <address id="contacts">
         <div>
-          <p>Продавец: ИП «ИСМАГАМБЕТОВА А.Д.»</p>
-          <p>Юридический адрес: г. Астана, ул. Бейбитшилик, дом 9</p>
         </div>
         <div>
           <p>

@@ -83,7 +83,7 @@ a {
 .announcement {
   color: #f7f4ee;
   letter-spacing: 0.16em;
-  background: #e5d3b3;
+  background: #808080;
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -93,7 +93,7 @@ a {
 }
 
 .announcement span {
-  color: #c8aa76;
+  color: #808080;
 }
 
 .site-header {
